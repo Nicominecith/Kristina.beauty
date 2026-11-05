@@ -1,0 +1,138 @@
+/* Mitarbeiterportal – neues Design (v2). Wird nach portal-theme.css + responsive.css geladen. */
+:root{--ink:#14110d;--ink2:#1e1a15;--cream:#faf7f1;--line:#ece4d6;--gold:#C5A880;--gold-d:#a8895c;--ok:#1f9d55;--bad:#c0392b;--side:248px}
+body{background:var(--cream);color:var(--ink);font-family:'Montserrat',system-ui,sans-serif}
+
+/* ---------- Kopfleiste ---------- */
+#navbar{position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:1rem;background:rgba(20,17,13,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(197,168,128,.25);padding:.7rem max(1.25rem,env(safe-area-inset-left))}
+#navbar .nav-logo img{height:38px;width:auto;filter:none}
+#navbar .nav-title{margin-right:auto;color:var(--gold);font-size:.7rem;letter-spacing:.38em}
+#navbar .nav-back{display:inline-flex;align-items:center;gap:.5rem;border:1px solid rgba(197,168,128,.4);border-radius:999px;color:#fff;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;padding:.55rem 1rem;text-decoration:none;transition:.2s}
+#navbar .nav-back:hover{background:var(--gold);color:var(--ink)}
+.kb-lang{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:.45rem .7rem;font-size:.72rem}
+.kb-lang option{color:#000}
+
+/* ---------- Begrüßung ---------- */
+.hero{margin:0;padding:3.2rem 1.5rem 4.6rem;text-align:left;background:radial-gradient(700px 300px at 85% 0,rgba(197,168,128,.28),transparent 70%),linear-gradient(160deg,var(--ink),var(--ink2));border-bottom:0}
+.hero::after{display:none}
+.hero>*{max-width:1100px;margin-left:auto;margin-right:auto}
+.hero .eyebrow{display:inline-flex;gap:.5rem;align-items:center;color:var(--gold);font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;border:1px solid rgba(197,168,128,.35);border-radius:999px;padding:.4rem .9rem}
+.hero h1{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(1.8rem,4.5vw,3rem);color:#fff;margin:1rem auto .6rem}
+.hero p{color:rgba(255,255,255,.6);max-width:640px;margin-left:auto;margin-right:auto;font-size:.95rem}
+.hero-divider{display:none}
+.hero-date{margin-top:1.2rem;display:inline-flex;gap:.5rem;align-items:center;color:var(--gold);font-size:.8rem;letter-spacing:.08em}
+.hero-date{margin-left:auto;margin-right:auto;display:flex}
+
+/* ---------- Seitenaufbau ---------- */
+.kb-wrap{max-width:1100px;margin:-2.4rem auto 0;padding:0 1.25rem 7rem}
+.card,.admin-tools-box,.pc-card,.stat-card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 50px -24px rgba(20,17,13,.25);background-image:none}
+.card,.admin-tools-box,.pc-card{margin-bottom:1.5rem;overflow:hidden}
+.card-body,.admin-tools-box{padding:1.75rem}
+.sec-title{display:flex;align-items:center;gap:.9rem}
+.sec-ico{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--gold),var(--gold-d));color:#fff;font-size:1.05rem;flex:none}
+.sec-kicker{display:block;font-size:.62rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-d);font-weight:600}
+.admin-tools-box .nav-title,.card .nav-title{font-family:'Playfair Display',serif;font-size:1.35rem;letter-spacing:.01em;text-transform:none;color:var(--ink);font-weight:500;margin:.1rem 0 0}
+
+/* ---------- Login ---------- */
+.login-form{max-width:430px;margin:0 auto;padding:2.6rem 2.2rem;background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:0 30px 70px -30px rgba(20,17,13,.45);text-align:center}
+.kb-login-logo img{height:64px;width:auto;margin:0 auto 1rem}
+.login-form h2{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:500;letter-spacing:.04em;margin:.2rem 0}
+.kb-login-sub{color:#8a8175;font-size:.78rem;margin-bottom:1.5rem}
+.login-form input,.input-group input,.modal-box input,.modal-box select{width:100%;background:var(--cream);border:1.5px solid var(--line);border-radius:14px!important;padding:.9rem 1.1rem!important;font:inherit;font-size:.92rem;transition:.2s}
+.login-form input:focus,.input-group input:focus,.modal-box input:focus,.modal-box select:focus{outline:0;border-color:var(--gold);background:#fff;box-shadow:0 0 0 4px rgba(197,168,128,.2)}
+.kb-pw{position:relative}
+.kb-eye{position:absolute;right:.5rem;top:50%;transform:translateY(-50%);background:none;border:0;color:#8a8175;padding:.6rem;cursor:pointer}
+.login-error{color:var(--bad);font-size:.82rem;margin-top:.8rem}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:14px;font-family:inherit;font-weight:600;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;padding:.8rem 1.3rem;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:.2s}
+.btn:hover{border-color:var(--gold);transform:translateY(-1px)}
+.btn-sm{padding:.6rem 1rem;font-size:.64rem}
+.btn-full{width:100%;margin-top:1rem}
+.btn-gold{background:linear-gradient(135deg,#d6bc92,var(--gold-d));border-color:transparent;color:#fff;box-shadow:0 10px 24px -12px rgba(168,137,92,.9)}
+.btn-gold:hover{filter:brightness(1.06);border-color:transparent}
+.btn-ghost{background:transparent}
+.btn-danger-soft{background:#fdf0ee;border-color:#f3c8c2;color:var(--bad)}
+
+/* ---------- Dashboard-Kacheln ---------- */
+.dash-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-bottom:1.3rem;margin-bottom:1.3rem;border-bottom:1px solid var(--line)}
+.dash-brand{display:flex;align-items:center;gap:1rem}
+.dash-logo{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:var(--ink)}
+.dash-logo img{height:34px;width:auto}
+.tool-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.tool-tile{position:relative;background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:1.3rem}
+.tile-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--ink);color:var(--gold);margin-bottom:.8rem}
+.form-label{font-size:.62rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-d)}
+.input-group{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.input-euro-wrapper{position:relative;flex:1;min-width:110px}
+.input-euro-symbol{position:absolute;right:1rem;top:50%;transform:translateY(-50%);color:#8a8175}
+.last-code-display{font-family:ui-monospace,monospace;font-size:1.4rem;text-align:center;padding:1rem;border:1.5px dashed var(--gold);border-radius:14px;background:#fff}
+.coupon-manager{margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--line)}
+.coupon-manager-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap}
+.coupon-kicker{font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-d);font-weight:600}
+.coupon-manager-head h3{font-family:'Playfair Display',serif;font-weight:500;font-size:1.2rem;margin:.2rem 0}
+.coupon-manager-head p{color:#8a8175;font-size:.85rem;margin:0}
+.employee-coupon-row{border:1px solid var(--line);border-radius:14px;background:#fff}
+.danger-zone{margin-top:1.5rem;border:1px dashed #e4b3ac;border-radius:16px;padding:1rem 1.2rem;background:#fffaf9}
+.danger-zone summary{cursor:pointer;color:var(--bad);font-weight:600;font-size:.8rem;letter-spacing:.08em}
+
+/* ---------- Kalender ---------- */
+.pc-top{background:linear-gradient(160deg,var(--ink),var(--ink2));color:#fff;padding:1.5rem}
+.pc-title{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:500;color:#fff}
+.pc-kpi{background:rgba(255,255,255,.07);border:1px solid rgba(197,168,128,.28);border-radius:16px;color:#fff}
+.pc-kpi b{color:var(--gold)}
+.pc-bar{background:#fff;border-bottom:1px solid var(--line)}
+.pc-seg{background:var(--cream);border-radius:12px;padding:3px}
+.pc-seg button{border-radius:10px}
+.pc-seg button.on{background:var(--ink);color:#fff}
+.pc-arrow{border-radius:12px}
+.pc-day{border-radius:14px;border:1px solid var(--line)}
+.pc-day.today{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.pc-day.sel{background:#fffaf0;border-color:var(--gold-d)}
+.pc-chip.on{background:var(--ink);color:#fff}
+
+/* ---------- Buchungen / Zahlen ---------- */
+.booking-item{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:16px;margin-bottom:.8rem;padding:1.1rem 1.2rem}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.stat-card{padding:1.4rem;position:relative}
+.stat-ico{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--cream);color:var(--gold-d);margin-bottom:.8rem}
+.stat-card h3{font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:#8a8175;font-weight:600}
+.stat-card p{font-family:'Playfair Display',serif;font-size:1.9rem;margin:.3rem 0 0}
+.stat-card.revenue p{color:var(--ok)}
+.stat-card.loss p{color:var(--bad)}
+
+/* ---------- Navigation: unten (Handy/Tablet) ---------- */
+.kb-tabbar{background:rgba(20,17,13,.94);border:1px solid rgba(197,168,128,.3);border-radius:22px}
+.kb-tabbar button{color:rgba(255,255,255,.7);border-radius:16px}
+.kb-tabbar button.on{background:linear-gradient(135deg,#d6bc92,var(--gold-d));color:#fff}
+
+/* ---------- Desktop / TV: Seitenleiste links ---------- */
+@media (min-width:1100px){
+  .kb-tabbar{position:fixed!important;left:1.25rem!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;width:92px!important;max-width:none!important;flex-direction:column!important;gap:.35rem!important;padding:.6rem!important;overflow:visible!important;border-radius:26px}
+  .kb-tabbar button{min-width:0!important;width:100%;padding:.8rem .2rem!important}
+  .kb-tabbar button span{font-size:.58rem;letter-spacing:.08em}
+  .kb-wrap{margin-left:max(130px,calc((100vw - 1100px)/2 + 40px));margin-right:auto;padding-bottom:4rem}
+  .hero>*{margin-left:max(130px,calc((100vw - 1100px)/2 + 40px));margin-right:auto;text-align:left}
+}
+/* ---------- Handy ---------- */
+@media (max-width:640px){
+  #navbar .nav-title{display:none}
+  .hero{padding:2.2rem 1.1rem 3.6rem}
+  .card-body,.admin-tools-box{padding:1.2rem}
+  .login-form{padding:2rem 1.3rem}
+  .pc-top{padding:1.1rem}
+}
+/* ---------- TV (Fernbedienung, Abstand, große Schrift) ---------- */
+html.is-tv body{font-size:1.15rem}
+html.is-tv .kb-wrap{max-width:1500px}
+html.is-tv .hero>*{max-width:1500px}
+html.is-tv .btn{min-height:56px;font-size:.85rem}
+html.is-tv .btn-sm{font-size:.8rem;padding:.9rem 1.4rem}
+html.is-tv .kb-tabbar button{padding:1.1rem .3rem!important}
+html.is-tv .kb-tabbar button i{font-size:1.4rem}
+html.is-tv .kb-tabbar button span{font-size:.75rem}
+html.is-tv :focus-visible{outline:4px solid var(--gold);outline-offset:3px;box-shadow:0 0 0 9px rgba(197,168,128,.3)}
+@media (min-width:1600px){
+  .kb-wrap{max-width:1400px}
+  .hero>*{max-width:1400px}
+  .tool-tiles{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+}

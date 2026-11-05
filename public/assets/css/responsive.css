@@ -37,3 +37,7 @@ html.is-tv button,html.is-tv a,html.is-tv select{min-height:48px}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* TV: Kartenbereich & Buttons auf der Startseite */
+html.is-tv iframe{min-height:420px}
+@media (min-width:1600px){iframe{min-height:360px}}
