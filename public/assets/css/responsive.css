@@ -41,3 +41,16 @@ html.is-tv button,html.is-tv a,html.is-tv select{min-height:48px}
 /* TV: Kartenbereich & Buttons auf der Startseite */
 html.is-tv iframe{min-height:420px}
 @media (min-width:1600px){iframe{min-height:360px}}
+
+/* ── Handy-Menü: deckend, passt auf den Bildschirm, 2 Spalten ── */
+#mobile-menu,#mobile-menu.hidden{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;max-height:calc(100dvh - 64px)!important;padding-bottom:env(safe-area-inset-bottom)}
+html.dark #mobile-menu,html.dark #mobile-menu.hidden{background:#121212!important}
+#navbar{background-color:rgba(255,255,255,.98)}
+#mobile-menu .kb-ctl select:focus-visible,#mobile-menu .kb-ctl button:focus-visible{outline:0;box-shadow:0 0 0 3px rgba(197,168,128,.45)}
+#mobile-menu .kb-ctl{padding:.9rem 0 .4rem}
+@media (max-width:767px){
+  #mobile-menu.kb-open>div{display:grid;grid-template-columns:1fr 1fr;column-gap:.5rem;padding:.3rem 1rem 1rem}
+  #mobile-menu.kb-open>div>a.kb-cta,#mobile-menu.kb-open>div>.kb-ctl{grid-column:1/-1}
+  #mobile-menu a:not(.kb-cta){padding:1rem .25rem!important;font-size:10.5px!important;letter-spacing:.16em!important;display:flex;align-items:center;justify-content:center;gap:.5rem}
+  #mobile-menu a.kb-cta{margin:.8rem 0 .2rem!important}
+}
