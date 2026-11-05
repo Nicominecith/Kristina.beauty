@@ -164,9 +164,9 @@ function kbShowManageLink(token) {
     p.innerHTML = `${tr('Termin verwalten')}: <a class="text-brand-gold underline break-all" href="${url}">${url}</a>`;
 }
 
-/* ───── Vorher/Nachher + Zertifikate (gallery.json) ───── */
+/* ───── Vorher/Nachher + Zertifikate (/gallery/gallery.json) ───── */
 async function kbGallery() {
-    let g; try { g = await (await fetch('gallery.json', { cache: 'no-cache' })).json(); } catch (_) { return; }
+    let g; try { g = await (await fetch('/gallery/gallery.json', { cache: 'no-cache' })).json(); } catch (_) { return; }
     const ba = (g.before_after || []).filter(x => x.before && x.after), certs = (g.certificates || []).filter(x => x.img);
     const home = $('#page-home'); if (!home || (!ba.length && !certs.length)) return;
     const sec = document.createElement('section'); sec.id = 'kb-results';

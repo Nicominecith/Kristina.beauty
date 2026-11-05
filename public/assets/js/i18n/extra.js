@@ -1,4 +1,4 @@
-/* Ergänzende Übersetzungen (EN/RU): Community (Gast-Modus, Antworten, @Erwähnungen), Fehlermeldungen, Bewertungen, Video-Upload. Nach i18n_more.js laden. */
+/* Ergänzende Übersetzungen (EN/RU): Community (Gast-Modus, Antworten, @Erwähnungen), Fehlermeldungen, Bewertungen, Video-Upload. Nach /assets/js/i18n/more.js laden. */
 (function(){ if (!window.KBi18n) return;
 const pl = (n, one, many) => n === 1 ? one : many;
 KBi18n.add("en",{

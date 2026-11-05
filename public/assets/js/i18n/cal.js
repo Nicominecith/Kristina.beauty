@@ -1,5 +1,5 @@
 /* Übersetzungen (EN/RU) für den Studio-Kalender, Datumsangaben und Meldungen, die bisher deutsch blieben.
-   Wird nach i18n_extra.js geladen. */
+   Wird nach /assets/js/i18n/extra.js geladen. */
 (function(){ if (!window.KBi18n) return;
 KBi18n.add("en",{
 "Studio Kalender":"Studio calendar","Termine & Verfügbarkeit":"Appointments & availability",

@@ -1,10 +1,22 @@
 [build]
-  publish = "."
+  publish = "public"
   functions = "netlify/functions"
   command = "npm run build"
 
 [functions]
   node_bundler = "esbuild"
+
+# Alte Links (z. B. in bereits versendeten Mails)
+[[redirects]]
+  from = "/logo.png"
+  to = "/assets/img/logo.png"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
 
 [[headers]]
   for = "/.netlify/functions/*"
@@ -17,6 +29,11 @@
     Cache-Control = "no-cache"
 
 [[headers]]
-  for = "/*.webp"
+  for = "/assets/img/*"
   [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/media/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

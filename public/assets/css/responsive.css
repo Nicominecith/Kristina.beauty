@@ -1,0 +1,39 @@
+/* Geräteübergreifende Basis: Handy · Tablet · PC · TV (wird als letztes CSS geladen) */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{overflow-x:hidden;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+img,video,svg{max-width:100%}
+img,video{height:auto}
+
+/* Fokus für Tastatur & TV-Fernbedienung */
+:focus-visible{outline:3px solid #C5A880;outline-offset:3px;border-radius:6px}
+
+/* Handy */
+@media (max-width:639px){
+  input,select,textarea{font-size:16px!important} /* kein Zoom auf iPhone */
+}
+@media (pointer:coarse){
+  button,select,.btn-beige{min-height:44px}
+}
+@media (max-height:480px) and (orientation:landscape){
+  #page-home>div:first-child{min-height:100dvh}
+}
+
+/* Tablet */
+@media (min-width:640px) and (max-width:1179px){
+  .max-w-7xl,.max-w-6xl,.max-w-5xl{padding-left:max(1.5rem,env(safe-area-inset-left));padding-right:max(1.5rem,env(safe-area-inset-right))}
+}
+
+/* Große Monitore & TV: alles skaliert mit (Tailwind nutzt rem) */
+@media (min-width:1600px){html{font-size:112.5%}}
+@media (min-width:1920px){html{font-size:125%}}
+@media (min-width:2560px){html{font-size:150%}}
+@media (min-width:3200px){html{font-size:200%}}
+
+/* TV (per Fernbedienung bedient, siehe tv.js) */
+html.is-tv :focus-visible{outline-width:5px;outline-offset:4px;box-shadow:0 0 0 8px rgba(197,168,128,.28)}
+html.is-tv ::-webkit-scrollbar{display:none}
+html.is-tv button,html.is-tv a,html.is-tv select{min-height:48px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}

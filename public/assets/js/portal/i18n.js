@@ -1,4 +1,4 @@
-/* Mitarbeiterportal: Übersetzungen DE / EN / RU (nutzt die Engine aus i18n.js).
+/* Mitarbeiterportal: Übersetzungen DE / EN / RU (nutzt die Engine aus /assets/js/i18n/i18n.js).
    Kunden-Nachrichten (WhatsApp, Mails) bleiben bewusst unverändert. */
 (function(){ if (!window.KBi18n) return;
 KBi18n.add("en",{

@@ -199,7 +199,7 @@ const mailList = (v) => [...new Set(String(v || '').split(/[,;\s]+/).map(x => x.
 export const COPY_EMAIL = () => { const v = (process.env.COPY_EMAIL || DEFAULT_TEAM).trim(); return v.toLowerCase() === 'off' ? '' : mailList(v).join(','); };
 // Empfänger interner Mails (neue Termine, Tagesübersicht, Nachrichten, Meldungen): Kristina UND Nico. OWNER_EMAIL änderbar (mehrere mit Komma).
 export const ownerEmail = () => mailList(process.env.OWNER_EMAIL || DEFAULT_TEAM).join(',');
-const logoUrl = () => `${siteUrl()}/logo.png`;   // Logo der Website (PNG, wird in der Mail als rundes Profilbild gezeigt)
+const logoUrl = () => `${siteUrl()}/assets/img/logo.png`;   // Logo der Website (PNG, wird in der Mail als rundes Profilbild gezeigt)
 export function mailShell(title, lead, bodyHtml, note = 'Du erhältst diese E-Mail, weil du dich bei Kristina Beauty registriert oder angemeldet hast.', lang = 'de') {
     const t = trFor(lang);
     return `<div style="font-family:'Helvetica Neue',Arial,sans-serif;background:#f8f5f2;padding:40px 12px;color:#555;line-height:1.7;">

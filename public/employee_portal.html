@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kristina Beauty – Mitarbeiterportal</title>
+<meta name="theme-color" content="#C5A880">
+<link rel="icon" type="image/png" href="/assets/img/logo.png">
+<link rel="apple-touch-icon" href="/assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<link rel="stylesheet" href="/assets/css/portal.css">
+<link rel="stylesheet" href="/assets/css/portal-theme.css">
+<link rel="stylesheet" href="/assets/css/responsive.css">
+<script src="/assets/js/tv.js" defer></script>
+</head>
+
+<body>
+
+<nav id="navbar">
+  <a href="index.html" class="nav-logo" title="Kristina Beauty">
+    <img src="/assets/img/logo-trim.webp" alt="Kristina Beauty">
+  </a>
+  <span class="nav-title">Mitarbeiterportal</span>
+  <select class="kb-lang" aria-label="Sprache / Language" onchange="KBi18n.set(this.value)">
+    <option value="de">DE</option><option value="en">EN</option><option value="ru">RU</option>
+  </select>
+  <a href="index.html" class="nav-back">
+    <i class="fas fa-home"></i> Zur Startseite
+  </a>
+</nav>
+
+<section class="hero">
+  <span class="eyebrow"><i class="fas fa-shield-halved"></i> Interner Bereich</span>
+  <h1 id="hero-greet">Willkommen im Mitarbeiterportal</h1>
+  <div class="hero-divider"></div>
+  <p>Verwalte Buchungsanfragen, Rabattcodes und behalte den Überblick über die Finanzen.</p>
+  <div class="hero-date" id="hero-date"><i class="far fa-calendar"></i> <span></span></div>
+</section>
+
+<main class="kb-wrap">
+  <form id="login-section" class="login-form" onsubmit="event.preventDefault(); loginEmployee();">
+    <div class="kb-login-logo"><img src="/assets/img/logo-trim.webp" alt="Kristina Beauty"></div>
+    <h2>Login</h2>
+    <p class="kb-login-sub"><i class="fas fa-lock"></i> Nur für das Team</p>
+    
+    <div class="kb-pw" style="margin-bottom:.6rem">
+      <input type="text" id="employee-username" placeholder="Account-Name (falls vergeben)" autocomplete="username" autocapitalize="none" style="padding-right:1rem">
+    </div>
+    <div class="kb-pw">
+      <input type="password" id="employee-password" placeholder="Passwort eingeben" autocomplete="current-password">
+      <button type="button" class="kb-eye" aria-label="Passwort anzeigen" onclick="const i=document.getElementById('employee-password');const h=i.type==='password';i.type=h?'text':'password';this.innerHTML='<i class=\'fas fa-eye'+(h?'-slash':'')+'\'></i>'">
+        <i class="fas fa-eye"></i>
+      </button>
+    </div>
+    
+    <button type="submit" class="btn btn-gold btn-full">Anmelden</button>
+    <p id="login-error" class="login-error" style="display:none;">Falsches Passwort.</p>
+  </form>
+
+  <div id="portal-content" style="display:none;">
+    
+    <div class="admin-tools-box" id="sec-tools">
+        <div class="dash-head">
+            <div class="dash-brand">
+                <span class="dash-logo"><img src="/assets/img/logo-trim.webp" alt="Logo"></span>
+                <div>
+                    <span class="sec-kicker">Verwaltung</span>
+                    <h2 class="nav-title">Management Dashboard</h2>
+                </div>
+            </div>
+            <button onclick="logout()" class="btn btn-ghost btn-sm btn-logout"><i class="fas fa-right-from-bracket"></i> Abmelden</button>
+        </div>
+
+        <div class="tool-row tool-tiles">
+            <div class="tool-group tool-tile">
+                <span class="tile-icon"><i class="fas fa-ticket"></i></span>
+                <label class="form-label" style="display:block; margin-bottom:0.5rem;">Gutschein erstellen</label>
+                <div class="input-group">
+                    <div class="input-euro-wrapper">
+                        <input type="number" id="custom-discount-val" placeholder="Betrag" value="10">
+                        <span class="input-euro-symbol">€</span>
+                    </div>
+                    <button id="gen-code-btn" class="btn btn-gold btn-sm" onclick="generateEmployeeCode()">Code erstellen</button>
+                </div>
+            </div>
+            <div class="tool-group tool-tile" id="last-code-container" style="display:none;">
+                <label class="form-label" style="display:block; margin-bottom:0.5rem;">Erstellter Code</label>
+                <div class="last-code-display" id="last-gen-code"></div>
+            </div>
+        </div>
+
+        <section class="coupon-manager" aria-labelledby="coupon-manager-title">
+          <div class="coupon-manager-head">
+            <div>
+              <span class="coupon-kicker">Gutscheinverwaltung</span>
+              <h3 id="coupon-manager-title">Erstellte Gutscheine</h3>
+              <p>Codes prüfen, kopieren und bei Bedarf löschen.</p>
+            </div>
+            <button class="btn btn-ghost btn-sm" type="button" onclick="refreshCouponList()"><i class="fas fa-rotate"></i> Aktualisieren</button>
+          </div>
+          <div id="employee-coupon-list" class="employee-coupon-list">
+            <div class="coupon-empty">Gutscheine werden geladen …</div>
+          </div>
+        </section>
+
+        <div class="tool-row tool-tiles" style="margin-top:1.25rem;">
+            <div class="tool-group tool-tile">
+                <span class="tile-icon"><i class="fas fa-calendar-plus"></i></span>
+                <label class="form-label" style="display:block; margin-bottom:0.5rem;">Termin manuell eintragen</label>
+                <button class="btn btn-gold btn-sm" onclick="addManualBooking()"><i class="fas fa-plus"></i> Termin hinzufügen</button>
+            </div>
+        </div>
+
+        <details class="danger-zone">
+            <summary><i class="fas fa-triangle-exclamation"></i> Gefahrenbereich</summary>
+            <p>Löscht alle Buchungsdaten auf dem Server. Das kann nicht rückgängig gemacht werden.</p>
+            <button onclick="resetRevenue()" class="btn btn-danger-soft btn-sm"><i class="fas fa-trash-alt"></i> Alle Buchungsdaten vom Server löschen</button>
+        </details>
+    </div>
+
+    <div class="pc-card" id="pc-card">
+      <div class="pc-top">
+        <div class="pc-title-row">
+          <div><div class="pc-title"><i class="fas fa-calendar-days" style="color:var(--gold)"></i> Terminkalender</div>
+          <div class="pc-sub" id="pc-sub">Alle Anfragen und Termine auf einen Blick</div></div>
+          <div style="display:flex;gap:.4rem;flex-wrap:wrap">
+            <button class="btn btn-ghost btn-sm" id="pc-sound" onclick="pcToggleSound()" title="Ton bei neuer Anfrage"><i class="fas fa-bell"></i></button>
+            <button class="btn btn-ghost btn-sm" onclick="pcExportIcs()" title="Bestätigte Termine fürs Handy-Kalender"><i class="fas fa-file-export"></i> .ics</button>
+            <button class="btn btn-gold btn-sm" onclick="openBookingModal(null,pcState.sel)"><i class="fas fa-plus"></i> Termin</button>
+          </div>
+        </div>
+        <div class="pc-kpis" id="pc-kpis"></div>
+      </div>
+      <div class="pc-bar">
+        <div class="pc-nav">
+          <button class="pc-arrow" onclick="pcStep(-1)"><i class="fas fa-chevron-left"></i></button>
+          <span class="pc-label" id="pc-label"></span>
+          <button class="pc-arrow" onclick="pcStep(1)"><i class="fas fa-chevron-right"></i></button>
+          <button class="btn btn-ghost btn-sm" onclick="pcToday()">Heute</button>
+        </div>
+        <div class="pc-seg"><button id="pc-v-month" onclick="pcView('month')">Monat</button><button id="pc-v-week" onclick="pcView('week')">Woche</button></div>
+      </div>
+      <div class="pc-chips" id="pc-chips"></div>
+      <div class="pc-body" id="pc-body"></div>
+      <div class="pc-panel" id="pc-panel"></div>
+    </div>
+
+    <div class="card" id="sec-list">
+      <div class="card-body">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem;">
+            <div class="sec-title"><span class="sec-ico"><i class="fas fa-inbox"></i></span><div><span class="sec-kicker">Anfragen &amp; Termine</span><h2 class="nav-title">Buchungsübersicht</h2></div></div>
+            <div style="display:flex; gap:0.5rem; overflow-x:auto;">
+                <button class="btn btn-sm" id="filter-all" onclick="setPortalFilter('all')">Alle</button>
+                <button class="btn btn-sm btn-gold" id="filter-pending" onclick="setPortalFilter('pending')">Anfragen</button>
+                <button class="btn btn-sm" id="filter-confirmed" onclick="setPortalFilter('confirmed')">Bestätigt</button>
+                <button class="btn btn-sm" id="filter-declined" onclick="setPortalFilter('declined')">Abgelehnt</button>
+            </div>
+        </div>
+        <div class="bookings-list" id="pending-bookings-list">
+          <div class="empty-msg">Keine ausstehenden Buchungen.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="kb-extra-cards"></div>
+    <div id="kb-accounts"></div>
+    <div id="kb-social"></div>
+
+    <div class="card" id="sec-finance" style="margin-top:2rem;">
+      <div class="card-body">
+        <div class="sec-title" style="margin-bottom:1.25rem;"><span class="sec-ico"><i class="fas fa-chart-pie"></i></span><div><span class="sec-kicker">Zahlen</span><h2 class="nav-title">Finanzübersicht</h2></div></div>
+        <p class="text-muted" style="margin-bottom:1.25rem;">Übersicht über Einnahmen und Rabattverluste.</p>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-ico"><i class="fas fa-wallet"></i></span>
+            <h3>Gesamteinnahmen (Bestätigt)</h3>
+            <p id="total-revenue">0,00 €</p>
+          </div>
+          <div class="stat-card loss">
+            <span class="stat-ico"><i class="fas fa-tags"></i></span>
+            <h3>Rabatte (alle Codes)</h3>
+            <p id="discount-losses">0,00 €</p>
+          </div>
+          <div class="stat-card revenue">
+            <span class="stat-ico"><i class="fas fa-arrow-trend-up"></i></span>
+            <h3>Nettoeinnahmen</h3>
+            <p id="net-revenue">0,00 €</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <img src="/assets/img/logo-trim.webp" alt="">
+  Kristina Beauty © 2026 · <a href="index.html">Startseite</a>
+</footer>
+
+<nav class="kb-tabbar" id="kb-tabbar" style="display:none" aria-label="Bereiche">
+  <button type="button" data-t="sec-tools"><i class="fas fa-ticket"></i><span>Gutschein</span></button>
+  <button type="button" data-t="pc-card" class="on"><i class="fas fa-calendar-days"></i><span>Kalender</span></button>
+  <button type="button" data-t="sec-list"><i class="fas fa-inbox"></i><span>Anfragen</span></button>
+  <button type="button" data-t="kb-extra-cards"><i class="fas fa-chart-line"></i><span>Zahlen</span></button>
+  <button type="button" data-t="kb-accounts"><i class="fas fa-users"></i><span>Konten</span></button>
+  <button type="button" data-t="kb-social"><i class="fas fa-images"></i><span>Community</span></button>
+  <button type="button" data-t="sec-finance"><i class="fas fa-chart-pie"></i><span>Finanzen</span></button>
+</nav>
+
+<div class="modal-overlay" id="booking-modal" onclick="if(event.target===this)closeBookingModal()">
+  <div class="modal-box">
+    <h3 id="bm-title">Termin</h3>
+    <label for="bm-name">Name des Kunden</label>
+    <input id="bm-name" type="text" autocomplete="off">
+    <label for="bm-date">Datum</label>
+    <input id="bm-date" type="date">
+    <label for="bm-time">Uhrzeit</label>
+    <input id="bm-time" type="time" step="1800">
+    <label for="bm-service">Behandlung(en)</label>
+    <input id="bm-service" type="text" placeholder="z. B. Wimpernlifting">
+    <label for="bm-phone">Telefon</label>
+    <input id="bm-phone" type="tel" autocomplete="off" placeholder="z. B. 0171 1234567">
+    <label for="bm-email">E-Mail</label>
+    <input id="bm-email" type="email" autocomplete="off">
+    <label for="bm-notes">Notiz</label>
+    <input id="bm-notes" type="text" placeholder="z. B. Allergien, Wünsche">
+    <label for="bm-total">Gesamtpreis (€)</label>
+    <input id="bm-total" type="number" min="0" step="0.5" inputmode="decimal">
+    <label for="bm-status">Status</label>
+    <select id="bm-status">
+      <option value="confirmed">Bestätigt</option>
+      <option value="pending">Anfrage</option>
+      <option value="declined">Abgelehnt</option>
+    </select>
+    <div class="modal-actions">
+      <button class="btn btn-ghost btn-sm" onclick="closeBookingModal()">Abbrechen</button>
+      <button class="btn btn-gold btn-sm" id="bm-save" onclick="saveBookingModal()">Speichern</button>
+    </div>
+  </div>
+</div>
+<div class="toast-msg" id="toast-msg"></div>
+
+<script src="/assets/js/portal/portal.js"></script>
+<script>window.__kbFetch=window.fetch;</script>
+<script src="/assets/js/i18n/i18n.js"></script>
+<script src="/assets/js/i18n/more.js"></script>
+<script src="/assets/js/i18n/extra.js"></script>
+<script src="/assets/js/i18n/cal.js"></script>
+<script>window.fetch=window.__kbFetch;</script>
+<script src="/assets/js/portal/i18n.js"></script>
+<script src="/assets/js/i18n/community.js"></script>
+<script src="/assets/js/portal/extras.js"></script>
+<script src="/assets/js/portal/accounts.js"></script>
+<script src="/assets/js/portal/social.js"></script>
+<script src="/assets/js/portal/tabs.js"></script>
+</body>
+</html>

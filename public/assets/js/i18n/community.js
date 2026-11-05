@@ -1,5 +1,5 @@
 /* Community + Mitarbeiterportal: fehlende Übersetzungen (EN/RU) – dynamische Texte, Platzhalter, Hashtags, Songs.
-   Nutzt die Engine aus i18n.js; Nutzer-Beiträge (Beschreibung, #Hashtags) bleiben bewusst im Original. */
+   Nutzt die Engine aus /assets/js/i18n/i18n.js; Nutzer-Beiträge (Beschreibung, #Hashtags) bleiben bewusst im Original. */
 (function () { if (!window.KBi18n) return;
 KBi18n.add("en", {
 "Beautys": "Beauties", "Posts": "Posts", "gesperrt": "blocked", "Suchen …": "Search …", "(ohne Beschreibung)": "(no description)",

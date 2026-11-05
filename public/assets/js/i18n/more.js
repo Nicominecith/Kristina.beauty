@@ -1,5 +1,5 @@
 /* Zusätzliche Übersetzungen (EN/RU): Preisliste, Behandlungen, Kalender, Konto, Community, Datenschutz.
-   Wird nach i18n.js geladen. Schlüssel = exakter deutscher Text; Muster (Regex) für dynamische Texte. */
+   Wird nach /assets/js/i18n/i18n.js geladen. Schlüssel = exakter deutscher Text; Muster (Regex) für dynamische Texte. */
 (function(){ if (!window.KBi18n) return;
 KBi18n.add("en",{
 "Bitte alles ausfüllen": "Please fill in everything",
