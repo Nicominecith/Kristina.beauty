@@ -92,6 +92,7 @@ async function enterPortal() {
   document.getElementById('login-section').style.display = 'none';
   document.getElementById('portal-content').style.display = 'block';
   document.getElementById('kb-tabbar').style.display = 'flex';
+  document.body.classList.add('kb-in');
   await refreshPortalData();
   await refreshCouponList();
   if (!portalPollInterval) {

@@ -5,7 +5,7 @@ const accCall = (action, data = {}) => api(ACC_API, 'POST', { action, ...data })
 const dt = (iso) => { try { return new Date(iso).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }); } catch (_) { return ''; } };
 
 function kbaAvatar(a, size = 56) {
-  return `<div style="position:relative;width:${size}px;height:${size}px;border-radius:50%;overflow:hidden;flex:none;background:linear-gradient(135deg,#E5D3B3,#C5A880);color:#fff;display:flex;align-items:center;justify-content:center;font:600 ${size * .42}px 'Playfair Display',serif">${esc((a.name || '?').charAt(0).toUpperCase())}${a.avatar ? `<img src="${esc(a.avatar)}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">` : ''}</div>`;
+  return `<div style="position:relative;width:${size}px;height:${size}px;border-radius:50%;overflow:hidden;flex:none;background:linear-gradient(135deg,#E5D3B3,#C5A880);color:#fff;display:flex;align-items:center;justify-content:center;font:600 ${size * .42}px 'Cormorant Garamond',serif">${esc((a.name || '?').charAt(0).toUpperCase())}${a.avatar ? `<img src="${esc(a.avatar)}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">` : ''}</div>`;
 }
 
 function kbaRender() {

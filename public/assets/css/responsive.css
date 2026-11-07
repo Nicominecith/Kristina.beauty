@@ -44,7 +44,7 @@ html.is-tv iframe{min-height:420px}
 
 /* ── Handy-Menü: deckend, passt auf den Bildschirm, 2 Spalten ── */
 #mobile-menu,#mobile-menu.hidden{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;max-height:calc(100dvh - 64px)!important;padding-bottom:env(safe-area-inset-bottom)}
-html.dark #mobile-menu,html.dark #mobile-menu.hidden{background:#121212!important}
+html.dark #mobile-menu,html.dark #mobile-menu.hidden{background:#000000!important}
 #navbar{background-color:rgba(255,255,255,.98)}
 #mobile-menu .kb-ctl select:focus-visible,#mobile-menu .kb-ctl button:focus-visible{outline:0;box-shadow:0 0 0 3px rgba(197,168,128,.45)}
 #mobile-menu .kb-ctl{padding:.9rem 0 .4rem}

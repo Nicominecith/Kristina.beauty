@@ -3,14 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>KRISTINA BEAUTY | Wedel</title>
-    <meta name="description" content="Kristina Beauty in Wedel – Dein Beauty-Studio für Wimpernverlängerung, Permanent Make-up, Wimpernlifting und mehr. Jetzt Termin buchen!">
+    <title>Kristina Beauty – Wimpern, Permanent Make-up &amp; Skin Care in Wedel</title>
+    <meta name="description" content="Kristina Beauty in Wedel: Wimpernverlängerung, Wimpern- und Brauenlifting, Permanent Make-up und Skin Care. Termin online anfragen, Zahlung bar im Studio.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:site_name" content="Kristina Beauty">
+    <meta property="og:title" content="Kristina Beauty – Beauty-Studio in Wedel">
+    <meta property="og:description" content="Wimpern, Brauen, Permanent Make-up und Skin Care. Termin online anfragen.">
+    <meta property="og:image" content="https://kristinabeauty.netlify.app/assets/img/studio.webp">
+    <meta property="og:url" content="https://kristinabeauty.netlify.app/">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"HealthAndBeautyBusiness","name":"Kristina Beauty","url":"https://kristinabeauty.netlify.app/","image":"https://kristinabeauty.netlify.app/assets/img/studio.webp","telephone":"+491777743593","email":"Kristina.beauty.kb@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Werkstraße 10","postalCode":"22880","addressLocality":"Wedel","addressCountry":"DE"},"sameAs":["https://www.instagram.com/kristina.beauty.kb/","https://www.tiktok.com/@kr1stiinaa"]}</script>
     
     <link rel="icon" type="image/png" href="/assets/img/logo.png">
     <link rel="apple-touch-icon" href="/assets/img/logo.png">
     
     <link rel="manifest" href="manifest.webmanifest">
-    <meta name="theme-color" content="#C5A880">
+    <meta name="theme-color" content="#FAF7F2">
     <script>try{var t=localStorage.getItem("kb_theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}</script>
     <link rel="stylesheet" href="/assets/css/tailwind.css">
     <link rel="stylesheet" href="/assets/css/extras.css">
@@ -18,21 +26,16 @@
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 <link rel="stylesheet" href="/assets/css/main.css">
 <link rel="stylesheet" href="/assets/css/responsive.css">
+<link rel="stylesheet" href="/assets/css/design.css?v=1">
 <script src="/assets/js/tv.js" defer></script>
 
-    <script type="text/javascript">
-        document.addEventListener('contextmenu', e => e.preventDefault());
-        document.onkeydown = function(e) {
-            if (e.keyCode == 123 || (e.ctrlKey && e.shiftKey && (e.keyCode == 73 || e.keyCode == 74)) || (e.ctrlKey && (e.keyCode == 85 || e.keyCode == 83))) return false;
-        };
-    </script>
 </head>
-<body class="flex flex-col min-h-screen" ondragstart="return false;" ondrop="return false;">
+<body class="flex flex-col min-h-screen">
 
 <div id="validation-toast">
     <div class="toast-icon"><i class="fas fa-exclamation"></i></div>
@@ -51,27 +54,12 @@
     </div>
 </div>
 
-<div id="intro-loader">
-    
-    <div id="intro-curtain-left"></div>
-    <div id="intro-curtain-right"></div>
-
-    <div id="intro-seam"></div>
-
-    <div class="intro-particle" style="width:3px;height:3px;left:20%;top:35%;animation-delay:1.2s;animation-duration:3.5s;"></div>
-    <div class="intro-particle" style="width:2px;height:2px;left:75%;top:55%;animation-delay:1.5s;animation-duration:4s;"></div>
-    <div class="intro-particle" style="width:4px;height:4px;left:50%;top:70%;animation-delay:1.8s;animation-duration:3s;"></div>
-    <div class="intro-particle" style="width:2px;height:2px;left:65%;top:28%;animation-delay:1.3s;animation-duration:4.5s;"></div>
-    <div class="intro-particle" style="width:3px;height:3px;left:30%;top:65%;animation-delay:1.9s;animation-duration:3.8s;"></div>
-
+<div id="intro-loader" aria-hidden="true">
+    <div id="intro-curtain-left"></div><div id="intro-curtain-right"></div><div id="intro-seam"></div>
     <div id="intro-center">
-        <div id="intro-ring">
-            <div id="intro-glow"></div>
-            <img id="intro-logo-img" src="/assets/img/logo.webp" alt="Kristina Beauty">
-        </div>
+        <div id="intro-ring"><div id="intro-glow"></div><img id="intro-logo-img" src="/assets/img/logo.webp" alt=""></div>
         <div id="intro-divider"></div>
         <div id="intro-name">Kristina Beauty</div>
-        <div style="height: 10px;"></div>
         <div id="intro-tagline">Beauty · Wedel</div>
     </div>
 </div>
@@ -80,114 +68,142 @@
     <div class="pt-bar"></div><div class="pt-bar"></div><div class="pt-bar"></div><div class="pt-bar"></div><div class="pt-bar"></div>
 </div>
 
-<nav class="fixed w-full z-[100] bg-white/95 backdrop-blur-xl border-b border-gray-100" id="navbar">
+<nav class="fixed w-full z-[100] border-b border-gray-100" id="navbar" aria-label="Hauptnavigation">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between items-center h-14 md:h-24">
+        <div class="flex justify-between items-center h-14 md:h-[4.75rem]">
             <div class="flex-shrink-0">
-                <a href="#" onclick="navigateTo('home'); return false;" class="flex items-center">
-                    <img src="/assets/img/logo.webp" alt="KRISTINA BEAUTY Logo" class="nav-logo-img">
+                <a href="#" onclick="navigateTo('home'); return false;" class="flex items-center" aria-label="Kristina Beauty – Startseite">
+                    <img src="/assets/img/logo.webp" alt="Kristina Beauty" class="nav-logo-img">
                 </a>
             </div>
-            <div class="hidden md:flex items-center space-x-8 lg:space-x-10">
-                <a href="#" onclick="navigateTo('home'); return false;"           class="nav-link-hover text-brand-dark hover:text-brand-gold transition-colors text-[10px] font-bold tracking-[0.25em] uppercase">Studio</a>
-                <a href="#" onclick="navigateTo('treatments'); return false;"     class="nav-link-hover text-brand-dark hover:text-brand-gold transition-colors text-[10px] font-bold tracking-[0.25em] uppercase">Preisliste</a>
-                <a href="#" onclick="navigateTo('behandlungen'); return false;"   class="nav-link-hover text-brand-dark hover:text-brand-gold transition-colors text-[10px] font-bold tracking-[0.25em] uppercase">Behandlungen</a>
-                <a href="#" onclick="navigateTo('booking'); return false;"        class="nav-link-hover text-brand-dark hover:text-brand-gold transition-colors text-[10px] font-bold tracking-[0.25em] uppercase">Buchung</a>
-                <a href="#" onclick="navigateTo('calendar'); return false;"       class="nav-link-hover text-brand-dark hover:text-brand-gold transition-colors text-[10px] font-bold tracking-[0.25em] uppercase">Kalender</a>
-                <a href="#" onclick="navigateTo('reviews'); return false;"        class="nav-link-hover text-brand-dark hover:text-brand-gold transition-colors text-[10px] font-bold tracking-[0.25em] uppercase">Bewertungen</a>
-                <a href="#" onclick="navigateTo('contact'); return false;"        class="nav-link-hover text-brand-dark hover:text-brand-gold transition-colors text-[10px] font-bold tracking-[0.25em] uppercase">Kontakt</a>
-                <a href="#" onclick="openCommunity(); return false;" class="nav-link-hover text-brand-dark hover:text-brand-gold transition-colors text-[10px] font-bold tracking-[0.25em] uppercase">Community</a>
-                <a href="#" id="nav-account" data-acc-link onclick="openAccount(); return false;" class="nav-link-hover text-brand-dark hover:text-brand-gold transition-colors text-[10px] font-bold tracking-[0.25em] uppercase">Konto</a>
-                <a href="#" onclick="navigateTo('legal'); return false;"          class="nav-link-hover text-brand-dark hover:text-brand-gold transition-colors text-[10px] font-bold tracking-[0.25em] uppercase">Impressum</a>
+            <div class="hidden md:flex items-center">
+                <a href="#" data-page="home" onclick="navigateTo('home'); return false;" class="nav-link-hover">Studio</a>
+                <a href="#" data-page="treatments" onclick="navigateTo('treatments'); return false;" class="nav-link-hover">Preisliste</a>
+                <a href="#" data-page="behandlungen" onclick="navigateTo('behandlungen'); return false;" class="nav-link-hover">Behandlungen</a>
+                <a href="#" data-page="calendar" onclick="navigateTo('calendar'); return false;" class="nav-link-hover">Kalender</a>
+                <a href="#" data-page="reviews" onclick="navigateTo('reviews'); return false;" class="nav-link-hover">Bewertungen</a>
+                <a href="#" data-page="contact" onclick="navigateTo('contact'); return false;" class="nav-link-hover">Kontakt</a>
+                <span class="nav-sep" aria-hidden="true"></span>
+                <a href="#" onclick="openCommunity(); return false;" class="nav-link-hover nav-quiet">Community</a>
+                <a href="#" id="nav-account" data-acc-link onclick="openAccount(); return false;" class="nav-link-hover nav-quiet">Konto</a>
+                <a href="#" data-page="booking" onclick="navigateTo('booking'); return false;" class="nav-cta nav-link-hover">Termin buchen</a>
             </div>
-            <button id="mobile-menu-btn" class="md:hidden text-brand-dark p-2 -mr-1">
+            <button id="mobile-menu-btn" class="md:hidden text-brand-dark p-2 -mr-1" aria-label="Menü öffnen">
                 <i class="fas fa-bars-staggered text-lg"></i>
             </button>
         </div>
     </div>
-    <div id="mobile-menu" class="hidden bg-white border-t border-gray-100 flex-col text-center shadow-lg">
-        <div class="flex flex-col space-y-0 py-4">
-            <a href="#" onclick="navigateTo('home'); return false;"         class="py-4 text-brand-dark tracking-[0.2em] uppercase text-[11px] font-bold border-b border-gray-50">Studio</a>
-            <a href="#" onclick="navigateTo('treatments'); return false;"   class="py-4 text-brand-dark tracking-[0.2em] uppercase text-[11px] font-bold border-b border-gray-50">Preisliste</a>
-            <a href="#" onclick="navigateTo('behandlungen'); return false;" class="py-4 text-brand-dark tracking-[0.2em] uppercase text-[11px] font-bold border-b border-gray-50">Behandlungen</a>
-            <a href="#" onclick="navigateTo('booking'); return false;"      class="py-4 text-brand-dark tracking-[0.2em] uppercase text-[11px] font-bold border-b border-gray-50">Buchung</a>
-            <a href="#" onclick="navigateTo('calendar'); return false;"     class="py-4 text-brand-dark tracking-[0.2em] uppercase text-[11px] font-bold border-b border-gray-50">Kalender</a>
-            <a href="#" onclick="navigateTo('reviews'); return false;"      class="py-4 text-brand-dark tracking-[0.2em] uppercase text-[11px] font-bold border-b border-gray-50">Bewertungen</a>
-            <a href="#" onclick="navigateTo('contact'); return false;"      class="py-4 text-brand-dark tracking-[0.2em] uppercase text-[11px] font-bold border-b border-gray-50">Kontakt</a>
-            <a href="#" onclick="openCommunity(); return false;" class="py-4 text-brand-dark tracking-[0.2em] uppercase text-[11px] font-bold border-b border-gray-50">Community</a>
-            <a href="#" data-acc-link onclick="openAccount(); return false;" class="py-4 text-brand-dark tracking-[0.2em] uppercase text-[11px] font-bold border-b border-gray-50">Konto</a>
-            <a href="#" onclick="navigateTo('legal'); return false;"        class="py-4 text-brand-dark tracking-[0.2em] uppercase text-[11px] font-bold">Impressum</a>
+    <div id="mobile-menu" class="hidden flex-col shadow-lg">
+        <div class="flex flex-col py-3">
+            <a href="#" onclick="navigateTo('home'); return false;" class="border-b">Studio</a>
+            <a href="#" onclick="navigateTo('treatments'); return false;" class="border-b">Preisliste</a>
+            <a href="#" onclick="navigateTo('behandlungen'); return false;" class="border-b">Behandlungen</a>
+            <a href="#" onclick="navigateTo('calendar'); return false;" class="border-b">Kalender</a>
+            <a href="#" onclick="navigateTo('reviews'); return false;" class="border-b">Bewertungen</a>
+            <a href="#" onclick="navigateTo('contact'); return false;" class="border-b">Kontakt</a>
+            <a href="#" onclick="openCommunity(); return false;" class="border-b">Community</a>
+            <a href="#" data-acc-link onclick="openAccount(); return false;">Konto</a>
         </div>
     </div>
 </nav>
 
-<main class="flex-grow pt-14 md:pt-24">
+<main class="flex-grow pt-14 md:pt-[4.75rem]">
 
 <section id="page-home" class="page-section active">
-    <div class="h-[70vh] md:h-[85vh] relative flex items-center justify-center overflow-hidden bg-black">
-        
-        <video 
-            class="absolute inset-0 w-full h-full object-cover" 
-            autoplay 
-            muted 
-            loop 
-            playsinline
-            preload="auto">
+    <div class="kb-hero">
+        <video autoplay muted loop playsinline preload="auto" aria-hidden="true">
             <source src="/assets/media/video.mp4" type="video/mp4">
         </video>
-        <div class="absolute inset-0 hero-overlay"></div>
-        <div class="relative z-10 w-full max-w-4xl px-4 flex flex-col items-center">
-            <div class="hero-btn-wrap flex flex-col sm:flex-row gap-4 sm:gap-6 md:gap-10 justify-center items-center w-full">
-                <button onclick="navigateTo('treatments')" class="btn-beige">Services &amp; Preise</button>
-                <button onclick="navigateTo('booking')" class="btn-beige btn-beige-outline">Termin buchen</button>
+        <div class="kb-hero-shade"></div>
+        <div class="kb-hero-inner">
+            <span class="kb-eyebrow">Beauty-Studio in Wedel</span>
+            <h1>Wimpern, Brauen &amp; Haut – <em>natürlich schön.</em></h1>
+            <p class="kb-lead">Wimpernverlängerung, Lifting, Permanent Make-up und Skin Care. Ich nehme mir Zeit für eine ehrliche Beratung und arbeite präzise, sauber und so, dass das Ergebnis zu dir passt.</p>
+            <div class="kb-actions">
+                <button onclick="navigateTo('booking')" class="btn-beige">Termin anfragen</button>
+                <button onclick="navigateTo('treatments')" class="btn-beige btn-beige-outline">Preise ansehen</button>
             </div>
-        </div>
-        <div class="scroll-indicator">
-            <span>Scroll</span>
-            <div class="scroll-indicator-line"></div>
+            <ul class="kb-facts">
+                <li><i class="fas fa-location-dot"></i> Werkstraße 10, 22880 Wedel</li>
+                <li><i class="far fa-calendar-check"></i> Online anfragen, persönlich bestätigt</li>
+                <li><i class="fas fa-euro-sign"></i> Barzahlung im Studio</li>
+            </ul>
         </div>
     </div>
 
-    <div class="section-py bg-brand-light relative z-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <div class="text-center mb-12 md:mb-20 reveal-item">
-                <span class="text-brand-gold text-[10px] font-bold tracking-[0.5em] uppercase block mb-4">Herzlich Willkommen</span>
-                <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl text-brand-dark mb-6">Schönheit ohne Ende.</h1>
-                <div class="w-16 h-0.5 bg-brand-gold mx-auto"></div>
+    <div class="kb-section">
+        <div class="kb-wrap">
+            <div class="kb-head reveal-item">
+                <span class="kb-eyebrow">Leistungen</span>
+                <h2 class="font-serif">Meine Behandlungen</h2>
+                <p>Vier Bereiche, in denen ich mich auskenne. Zu jeder Behandlung findest du Dauer, Haltbarkeit, Vorbereitung und Nachsorge.</p>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 md:gap-8 mb-12 md:mb-24">
-                <div class="service-card bg-white p-7 sm:p-8 md:p-10 rounded-[1.5rem] md:rounded-[2rem] shadow-sm border border-gray-50 text-center reveal-item" style="transition-delay:0.1s">
-                    <div class="w-14 h-14 md:w-16 md:h-16 bg-brand-light rounded-full flex items-center justify-center mx-auto mb-6 md:mb-8 text-brand-gold"><i class="fas fa-eye text-xl md:text-2xl"></i></div>
-                    <h3 class="font-serif text-xl md:text-2xl mb-3 md:mb-4 uppercase tracking-wider">Lashes</h3>
-                    <p class="text-gray-500 font-light text-sm leading-relaxed">Perfektion bis in die Spitzen – für einen unwiderstehlichen Augenaufschlag und zeitlose Eleganz.</p>
-                </div>
-                <div class="service-card bg-white p-7 sm:p-8 md:p-10 rounded-[1.5rem] md:rounded-[2rem] shadow-md border border-gray-50 text-center sm:scale-105 sm:z-10 reveal-item" style="transition-delay:0.2s">
-                    <div class="w-14 h-14 md:w-16 md:h-16 bg-brand-light rounded-full flex items-center justify-center mx-auto mb-6 md:mb-8 text-brand-gold"><i class="fas fa-wand-sparkles text-xl md:text-2xl"></i></div>
-                    <h3 class="font-serif text-xl md:text-2xl mb-3 md:mb-4 uppercase tracking-wider">Skin Care</h3>
-                    <p class="text-gray-500 font-light text-sm leading-relaxed">Microneedling und Aquafacial sorgen für ein sofort sichtbares, frisches und verfeinertes Hautbild.</p>
-                </div>
-                <div class="service-card bg-white p-7 sm:p-8 md:p-10 rounded-[1.5rem] md:rounded-[2rem] shadow-sm border border-gray-50 text-center reveal-item" style="transition-delay:0.3s">
-                    <div class="w-14 h-14 md:w-16 md:h-16 bg-brand-light rounded-full flex items-center justify-center mx-auto mb-6 md:mb-8 text-brand-gold"><i class="fas fa-feather-pointed text-xl md:text-2xl"></i></div>
-                    <h3 class="font-serif text-xl md:text-2xl mb-3 md:mb-4 uppercase tracking-wider">Brows &amp; PMU</h3>
-                    <p class="text-gray-500 font-light text-sm leading-relaxed">Ob Browlifting oder PMU – ich betone deine Gesichtszüge ausdrucksstark und langanhaltend.</p>
-                </div>
+            <div class="kb-svc reveal-item">
+                <a href="#" onclick="openTreatment('lashes'); return false;">
+                    <span class="no">01</span>
+                    <h3 class="font-serif">Lashes</h3>
+                    <p>Wimpernverlängerung von Classic bis Mega Volume. Sie hält 4–6 Wochen, aufgefüllt wird alle 2–4 Wochen.</p>
+                    <span class="more">Mehr erfahren <i class="fas fa-arrow-right text-xs"></i></span>
+                </a>
+                <a href="#" onclick="openTreatment('liftings'); return false;">
+                    <span class="no">02</span>
+                    <h3 class="font-serif">Liftings</h3>
+                    <p>Brow- und Lashlifting mit Farbe: ein gepflegter Blick ohne tägliches Styling. Hält 6–8 Wochen.</p>
+                    <span class="more">Mehr erfahren <i class="fas fa-arrow-right text-xs"></i></span>
+                </a>
+                <a href="#" onclick="openTreatment('pmu'); return false;">
+                    <span class="no">03</span>
+                    <h3 class="font-serif">Permanent Make-up</h3>
+                    <p>Powderbrows, Kombibrows und Lippenpigmentierung wie Aquarellips. Hält je nach Hauttyp 1–3 Jahre.</p>
+                    <span class="more">Mehr erfahren <i class="fas fa-arrow-right text-xs"></i></span>
+                </a>
+                <a href="#" onclick="openTreatment('facials'); return false;">
+                    <span class="no">04</span>
+                    <h3 class="font-serif">Skin Care</h3>
+                    <p>Microneedling, Aquafacial und BB Glow für ein sichtbar feineres und frischeres Hautbild.</p>
+                    <span class="more">Mehr erfahren <i class="fas fa-arrow-right text-xs"></i></span>
+                </a>
             </div>
-            <div class="flex flex-col lg:flex-row items-stretch gap-0 bg-white rounded-[2rem] md:rounded-[3rem] overflow-hidden shadow-sm border border-gray-50 reveal-item" style="transition-delay:0.2s">
-                <div class="lg:w-1/2 w-full h-64 sm:h-80 lg:h-auto">
-                    <img src="/assets/img/studio.webp" alt="Behandlungsraum" class="w-full h-full object-cover lg:min-h-[400px]">
-                </div>
-                <div class="lg:w-1/2 p-7 sm:p-10 lg:p-16">
-                    <span class="text-brand-gold text-[10px] font-bold tracking-[0.4em] uppercase block mb-4">Mein Versprechen</span>
-                    <h2 class="font-serif text-2xl sm:text-3xl text-brand-dark mb-5 uppercase leading-tight">Kristina Beauty</h2>
-                    <p class="text-gray-500 font-light leading-relaxed mb-7 text-sm">In meinem Studio in Wedel steht deine Individualität im Mittelpunkt. Jede Behandlung wird präzise auf deine Bedürfnisse abgestimmt.</p>
-                    <div class="flex flex-col gap-4 text-[10px] font-bold tracking-widest uppercase text-brand-dark">
-                        <div class="flex items-center gap-4"><span class="w-6 h-[1px] bg-brand-gold flex-shrink-0"></span> Individuelle Typberatung</div>
-                        <div class="flex items-center gap-4"><span class="w-6 h-[1px] bg-brand-gold flex-shrink-0"></span> Zertifizierte Behandlungen</div>
-                        <div class="flex items-center gap-4"><span class="w-6 h-[1px] bg-brand-gold flex-shrink-0"></span> Privat-Atmosphäre</div>
-                    </div>
-                </div>
-            </div>
+        </div>
+    </div>
 
+    <div class="kb-section kb-alt">
+        <div class="kb-wrap kb-about">
+            <div class="reveal-item"><img src="/assets/img/studio.webp" alt="Behandlungsraum im Studio Kristina Beauty in Wedel" loading="lazy"></div>
+            <div class="reveal-item" style="transition-delay:.1s">
+                <span class="kb-eyebrow">Das Studio</span>
+                <h2 class="font-serif">Ein ruhiger Ort, an dem du Zeit hast.</h2>
+                <p>Kristina Beauty ist ein privates Studio in Wedel. Vor jeder Behandlung besprechen wir, was zu deinem Gesicht, deiner Haut und deinem Alltag passt. Erst danach fange ich an.</p>
+                <ul class="kb-points">
+                    <li><i class="fas fa-check"></i><span><b>Beratung vor jeder Behandlung.</b> Wir klären Wunsch, Hauttyp und Haltbarkeit, bevor es losgeht.</span></li>
+                    <li><i class="fas fa-check"></i><span><b>Zertifizierte Behandlungen.</b> Jede Methode, die ich anbiete, habe ich gelernt und zertifizieren lassen.</span></li>
+                    <li><i class="fas fa-check"></i><span><b>Private Atmosphäre.</b> Du hast den Raum und meine volle Aufmerksamkeit für dich.</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="kb-section">
+        <div class="kb-wrap">
+            <div class="kb-head reveal-item">
+                <span class="kb-eyebrow">Ablauf</span>
+                <h2 class="font-serif">So kommst du zu deinem Termin</h2>
+            </div>
+            <ol class="kb-steps reveal-item" style="padding:0;margin:0">
+                <li><span class="n">1</span><h3 class="font-serif">Wunschtermin anfragen</h3><p>Wähle deine Behandlung, Datum und Uhrzeit. Die Anfrage ist kostenlos und unverbindlich.</p></li>
+                <li><span class="n">2</span><h3 class="font-serif">Ich bestätige persönlich</h3><p>Du hörst von mir per Telefon oder E-Mail. Erst mit meiner Bestätigung ist der Termin fest.</p></li>
+                <li><span class="n">3</span><h3 class="font-serif">Behandlung und Barzahlung</h3><p>Du kommst ins Studio und zahlst bar vor Ort, vor der Behandlung. Eine Online-Zahlung gibt es nicht.</p></li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="kb-cta-band">
+        <div class="kb-wrap">
+            <div>
+                <h2 class="font-serif">Bereit für deinen Termin?</h2>
+                <p>Frag deinen Wunschtermin online an oder ruf mich an: <a class="tel" href="tel:+491777743593">0177 7743593</a></p>
+            </div>
+            <button onclick="navigateTo('booking')" class="btn-beige">Termin anfragen</button>
         </div>
     </div>
 </section>
@@ -195,15 +211,15 @@
 <section id="page-treatments" class="page-section">
     <div class="section-py bg-brand-light">
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <div class="text-center mb-12 md:mb-20 reveal-item">
-                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl mb-4 tracking-widest uppercase">Preisliste</h2>
-                <p class="text-gray-500 text-sm tracking-widest uppercase italic">Exzellenz in jeder Behandlung</p>
-                <div class="w-20 h-0.5 bg-brand-gold mx-auto mt-8"></div>
+            <div class="kb-page-head reveal-item">
+                <span class="kb-eyebrow">Preise</span>
+                <h1 class="font-serif">Preisliste</h1>
+                <p>Klare Preise für jede Behandlung. Bezahlt wird bar im Studio.</p>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-10 max-w-6xl mx-auto" id="full-price-list"></div>
             <p class="text-center text-xs text-gray-400 font-light mt-8 md:mt-10 tracking-wide reveal-item">Alle Preise inkl. gesetzlicher MwSt.</p>
             <div class="text-center mt-8 md:mt-10 reveal-item">
-                <button onclick="navigateTo('behandlungen')" class="btn-beige mx-auto">Behandlungen entdecken &nbsp;<i class="fas fa-arrow-right text-xs"></i></button>
+                <button onclick="navigateTo('behandlungen')" class="btn-beige mx-auto">Mehr zu den Behandlungen &nbsp;<i class="fas fa-arrow-right text-xs"></i></button>
             </div>
         </div>
     </div>
@@ -212,11 +228,10 @@
 <section id="page-behandlungen" class="page-section">
     <div class="section-py bg-brand-light">
         <div class="max-w-5xl mx-auto px-4 sm:px-6">
-            <div class="text-center mb-12 md:mb-16 reveal-item">
-                <span class="text-brand-gold text-[10px] font-bold tracking-[0.5em] uppercase block mb-4">Alles was du wissen musst</span>
-                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl mb-4 tracking-widest uppercase">Behandlungen</h2>
-                <p class="text-gray-500 text-sm font-light">Ausführliche Informationen zu Vorbereitung, Ablauf und Nachsorge.</p>
-                <div class="w-16 h-0.5 bg-brand-gold mx-auto mt-6 md:mt-8"></div>
+            <div class="kb-page-head reveal-item">
+                <span class="kb-eyebrow">Gut informiert</span>
+                <h1 class="font-serif">Behandlungen</h1>
+                <p>Dauer, Haltbarkeit, Vorbereitung und Nachsorge – alles, was du vor deinem Termin wissen solltest.</p>
             </div>
             <div class="treatment-tabs-wrap mb-10 md:mb-16 reveal-item">
                 <button class="treatment-tab active" onclick="switchTab('lashes', this)">Lashes</button>
@@ -231,11 +246,11 @@
                         <span class="text-brand-gold text-[10px] font-bold tracking-[0.4em] uppercase block mb-4">Extensions</span>
                         <h3 class="font-serif text-2xl md:text-3xl text-brand-dark mb-5 leading-tight">Wimpernverlängerung</h3>
                         <p class="text-gray-500 font-light leading-relaxed mb-5 text-sm">Wimpernextensions verleihen deinem Blick mehr Tiefe, Länge und Volumen – ganz ohne Mascara.</p>
-                        <p class="text-gray-500 font-light leading-relaxed text-sm">Jede einzelne Extension wird sorgfältig auf deine natürliche Wimper aufgeklebt – für ein haltbares, perfektes Ergebnis, das 3–6 Wochen hält.</p>
+                        <p class="text-gray-500 font-light leading-relaxed text-sm">Jede einzelne Extension wird sorgfältig auf deine natürliche Wimper aufgeklebt – für ein haltbares, perfektes Ergebnis, das 4–6 Wochen hält.</p>
                     </div>
                     <div class="bg-white rounded-[1.5rem] md:rounded-[2rem] p-6 md:p-8 border border-gray-100 shadow-sm">
                         <div class="grid grid-cols-2 gap-3 md:gap-4 mb-5 md:mb-6">
-                            <div class="bg-brand-light rounded-xl p-3 md:p-4 text-center"><p class="text-brand-gold font-bold text-lg md:text-xl font-serif">3–6</p><p class="text-gray-500 text-xs mt-1 tracking-wider uppercase font-light">Wochen Halt</p></div>
+                            <div class="bg-brand-light rounded-xl p-3 md:p-4 text-center"><p class="text-brand-gold font-bold text-lg md:text-xl font-serif">4–6</p><p class="text-gray-500 text-xs mt-1 tracking-wider uppercase font-light">Wochen Halt</p></div>
                             <div class="bg-brand-light rounded-xl p-3 md:p-4 text-center"><p class="text-brand-gold font-bold text-lg md:text-xl font-serif">2h</p><p class="text-gray-500 text-xs mt-1 tracking-wider uppercase font-light">Dauer Neuauflage</p></div>
                         </div>
                         <div class="flex flex-wrap gap-2">
@@ -360,11 +375,10 @@
 <section id="page-booking" class="page-section">
     <div class="section-py bg-brand-light">
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <div class="text-center mb-8 md:mb-14 reveal-item">
-                <span class="text-brand-gold text-[10px] font-bold tracking-[0.5em] uppercase block mb-4">Deine Auszeit wartet</span>
-                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl mb-3 tracking-widest uppercase">Termin buchen</h2>
-                <p class="text-gray-500 text-sm font-light">Wähle deine Behandlungen und sende deine Anfrage.</p>
-                <div class="w-16 h-0.5 bg-brand-gold mx-auto mt-6 md:mt-8"></div>
+            <div class="kb-page-head reveal-item">
+                <span class="kb-eyebrow">Online-Anfrage</span>
+                <h1 class="font-serif">Termin buchen</h1>
+                <p>Wähle deine Behandlungen und einen Wunschtermin und hinterlasse deine Kontaktdaten. Ich bestätige deinen Termin persönlich.</p>
             </div>
             <div id="booking-success" class="max-w-lg mx-auto bg-white rounded-[2rem] md:rounded-[3rem] p-8 sm:p-12 shadow-sm border border-gray-100 text-center">
                 <div class="success-circle"><i class="fas fa-check text-white text-xl"></i></div>
@@ -583,11 +597,10 @@
 <section id="page-reviews" class="page-section">
     <div class="section-py bg-brand-light">
         <div class="max-w-5xl mx-auto px-4 sm:px-6">
-            <div class="text-center mb-10 md:mb-14 reveal-item">
-                <span class="text-brand-gold text-[10px] font-bold tracking-[0.5em] uppercase block mb-4">Was Kundinnen sagen</span>
-                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl mb-5 tracking-widest uppercase">Bewertungen</h2>
-                <p class="text-gray-500 text-sm font-light max-w-md mx-auto">Echt. Ehrlich. Begeistert. Das sagen meine Kundinnen auf Google.</p>
-                <div class="w-16 h-0.5 bg-brand-gold mx-auto mt-6 md:mt-8"></div>
+            <div class="kb-page-head reveal-item">
+                <span class="kb-eyebrow">Was Kundinnen sagen</span>
+                <h1 class="font-serif">Bewertungen</h1>
+                <p>Das schreiben meine Kundinnen auf Google.</p>
             </div>
 
             <div class="rv-cta reveal-item">
@@ -608,12 +621,6 @@
                 <div class="kb-google-slot w-full"></div>
             </div>
 
-            <div class="rv-steps reveal-item" style="transition-delay:.15s">
-                <div class="rv-step"><span>1</span><p>Termin wahrnehmen &amp; entspannen</p></div>
-                <div class="rv-step"><span>2</span><p>Auf Google Maps bewerten</p></div>
-                <div class="rv-step"><span>3</span><p>Feedback hilft anderen Kundinnen</p></div>
-            </div>
-
             <div class="text-center mt-10 md:mt-14">
                 <button onclick="navigateTo('booking')" class="btn-beige mx-auto">Jetzt Termin buchen</button>
             </div>
@@ -624,14 +631,15 @@
 <section id="page-contact" class="page-section">
     <div class="section-py bg-brand-light">
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <div class="text-center mb-12 md:mb-16 reveal-item">
-                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl mb-5 tracking-widest uppercase">Kontakt</h2>
-                <div class="w-16 h-0.5 bg-brand-gold mx-auto"></div>
+            <div class="kb-page-head reveal-item">
+                <span class="kb-eyebrow">Studio</span>
+                <h1 class="font-serif">Kontakt</h1>
+                <p>Du findest mich in der Werkstraße 10 in Wedel. Termine vereinbarst du am einfachsten über die Online-Buchung, gern aber auch telefonisch.</p>
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
                 <div class="bg-white rounded-[1.5rem] md:rounded-[2rem] shadow-sm border border-gray-100 overflow-hidden flex flex-col reveal-item">
                     <div class="p-7 sm:p-10 border-b border-gray-50">
-                        <span class="text-brand-gold text-[10px] font-bold tracking-[0.4em] uppercase block mb-5">Location</span>
+                        <span class="text-brand-gold text-[10px] font-bold tracking-[0.4em] uppercase block mb-5">So erreichst du mich</span>
                         <div class="info-row">
                             <div class="info-row-icon"><i class="fas fa-map-marker-alt"></i></div>
                             <div>
@@ -639,8 +647,23 @@
                                 <div class="info-row-text">Kristina Beauty<br>Werkstraße 10<br>22880 Wedel</div>
                             </div>
                         </div>
+                        <div class="info-row">
+                            <div class="info-row-icon"><i class="fas fa-phone"></i></div>
+                            <div>
+                                <span class="info-row-label">Telefon</span>
+                                <div class="info-row-text"><a href="tel:+491777743593">0177 7743593</a></div>
+                            </div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-row-icon"><i class="far fa-envelope"></i></div>
+                            <div>
+                                <span class="info-row-label">E-Mail</span>
+                                <div class="info-row-text"><a href="mailto:Kristina.beauty.kb@gmail.com" class="break-all">Kristina.beauty.kb@gmail.com</a></div>
+                            </div>
+                        </div>
+                        <button onclick="navigateTo('booking')" class="btn-beige mt-2">Termin anfragen</button>
                     </div>
-                    <div class="flex-grow min-h-[250px] sm:min-h-[280px] relative grayscale hover:grayscale-0 transition-all duration-700">
+                    <div class="flex-grow min-h-[250px] sm:min-h-[280px] relative">
                         <iframe title="Kristina Beauty – Werkstraße 10, 22880 Wedel" src="https://www.google.com/maps?q=Kristina+Beauty,+Werkstra%C3%9Fe+10,+22880+Wedel&hl=de&z=17&output=embed" class="absolute inset-0 w-full h-full border-0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                         <a href="https://www.google.com/maps/search/?api=1&query=Kristina+Beauty+Werkstra%C3%9Fe+10+22880+Wedel" target="_blank" rel="noopener" class="absolute left-3 bottom-3 z-10 bg-white text-brand-dark text-[10px] font-bold tracking-[0.2em] uppercase px-4 py-2.5 rounded-full shadow-lg no-underline"><i class="fas fa-location-dot mr-1"></i> Kristina Beauty · Route</a>
                     </div>
@@ -648,7 +671,7 @@
                 <div class="flex flex-col gap-5 md:gap-8">
                     <div class="bg-white rounded-[1.5rem] md:rounded-[2rem] shadow-sm border border-gray-100 p-7 sm:p-10 flex-1 reveal-item" style="transition-delay:0.15s">
                         <span class="text-brand-gold text-[10px] font-bold tracking-[0.4em] uppercase block mb-5">Social Media</span>
-                        <h3 class="font-serif text-xl md:text-2xl text-brand-dark mb-6 md:mb-8">Folge Kristina Beauty</h3>
+                        <h3 class="font-serif text-2xl md:text-3xl text-brand-dark mb-6 md:mb-8">Folge Kristina Beauty</h3>
                         <div class="flex flex-col gap-3 md:gap-4">
                             <button class="social-btn" onclick="openSocialModal('instagram')">
                                 <div class="social-btn-icon" style="background: linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);"><i class="fab fa-instagram"></i></div>
@@ -872,19 +895,47 @@
     </div>
 </div>
 
-<footer class="bg-black text-white py-12 md:py-16 mt-auto">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <p class="text-white/30 text-[10px] tracking-[0.5em] uppercase text-center mb-8 md:mb-10">© KRISTINA BEAUTY | WEDEL</p>
-        <p class="text-white/40 text-[11px] tracking-[0.25em] uppercase text-center">Website von Nicominecith</p>
-        <div class="mt-8 text-center flex flex-wrap gap-2 justify-center text-[9px]">
-            <a href="#" onclick="navigateTo('legal'); return false;" class="text-white/20 hover:text-brand-gold uppercase tracking-[0.3em] transition-colors">Impressum</a>
-            <span class="text-white/10">·</span>
-            <a href="#" onclick="navigateTo('datenschutz'); return false;" class="text-white/20 hover:text-brand-gold uppercase tracking-[0.3em] transition-colors">Datenschutz</a>
-            <span class="text-white/10">·</span>
-            <a href="#" onclick="navigateTo('widerruf'); return false;" class="text-white/20 hover:text-brand-gold uppercase tracking-[0.3em] transition-colors">Widerruf</a>
+<footer class="kb-footer mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="cols">
+            <div>
+                <div class="brand">Kristina Beauty</div>
+                <p style="margin-top:.8rem">Beauty-Studio in Wedel<br>Werkstraße 10, 22880 Wedel</p>
+            </div>
+            <div>
+                <h4>Studio</h4>
+                <ul>
+                    <li><a href="#" onclick="navigateTo('treatments'); return false;">Preisliste</a></li>
+                    <li><a href="#" onclick="navigateTo('behandlungen'); return false;">Behandlungen</a></li>
+                    <li><a href="#" onclick="navigateTo('calendar'); return false;">Kalender</a></li>
+                    <li><a href="#" onclick="navigateTo('booking'); return false;">Termin buchen</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Kontakt</h4>
+                <ul>
+                    <li><a href="tel:+491777743593">0177 7743593</a></li>
+                    <li><a href="mailto:Kristina.beauty.kb@gmail.com" class="break-all">Kristina.beauty.kb@gmail.com</a></li>
+                    <li><a href="https://www.instagram.com/kristina.beauty.kb/" target="_blank" rel="noopener">Instagram</a></li>
+                    <li><a href="https://www.tiktok.com/@kr1stiinaa" target="_blank" rel="noopener">TikTok</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Rechtliches</h4>
+                <ul>
+                    <li><a href="#" onclick="navigateTo('legal'); return false;">Impressum</a></li>
+                    <li><a href="#" onclick="navigateTo('datenschutz'); return false;">Datenschutz</a></li>
+                    <li><a href="#" onclick="navigateTo('widerruf'); return false;">Widerruf</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="legal">
+            <span>© 2026 Kristina Beauty</span>
+            <span>Website von Nicominecith</span>
         </div>
     </div>
 </footer>
+
 
 <script src="/assets/js/gutschein.js"></script>
 <script src="/assets/js/i18n/i18n.js"></script>
@@ -892,6 +943,7 @@
 <script src="/assets/js/i18n/extra.js"></script>
 <script src="/assets/js/i18n/cal.js"></script>
 <script src="/assets/js/i18n/community.js"></script>
+<script src="/assets/js/i18n/polish.js"></script>
 <script src="/assets/js/extras.js"></script>
 <script src="/assets/js/account.js"></script>
 <script src="/assets/js/social.js"></script>

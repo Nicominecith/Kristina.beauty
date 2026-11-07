@@ -15,9 +15,9 @@ Website von Nicominecith
 │   ├── sw.js · manifest.webmanifest · googlefef….html
 │   ├── gallery/               gallery.json + Bilder (Vorher/Nachher, Zertifikate)
 │   └── assets/
-│       ├── css/   tailwind.css (Build) · main · extras · account · portal · portal-theme · responsive
+│       ├── css/   tailwind.css (Build) · main · extras · account · responsive · design (Designsystem Webseite) · portal · portal-theme · portal-v2 · portal-polish (Designsystem Portal)
 │       ├── js/    main · extras · account · social · gutschein · tv
-│       │   ├── i18n/     DE/EN/RU Übersetzungen
+│       │   ├── i18n/     DE/EN/RU Übersetzungen (polish.js = überarbeitete Texte)
 │       │   └── portal/   Skripte des Mitarbeiterportals
 │       ├── img/   Logos, Icons, Fotos
 │       └── media/ video.mp4 (Startseite)
@@ -61,3 +61,11 @@ Zahlung: ausschließlich bar vor Ort.
 - **Mails:** Alle Status (angefragt/angenommen/abgelehnt) im gleichen Design, in der Sprache der Kundin.
 - **Sonstiges:** PWA, Dark Mode, DE/EN/RU, Cookie-Banner (Google-Bewertungen, Instagram, TikTok erst nach Zustimmung), Datenschutzseite (bitte rechtlich prüfen lassen).
 - **Vorher/Nachher + Zertifikate:** Bilder als WebP in `public/gallery/` ablegen und in `public/gallery/gallery.json` eintragen.
+
+## Design & Texte (Überarbeitung)
+
+- **Designsystem:** `assets/css/design.css` (Webseite) und `assets/css/portal-polish.css` (Portal) werden als letzte Stylesheets geladen. Farben, Radien und Schriften stehen oben in `:root` (Gold-Text `--gold-deep` ist für Lesbarkeit dunkler als das Flächen-Gold).
+- **Schriften:** Cormorant Garamond (Überschriften) + Jost (Text).
+- **Dark Mode:** echtes Schwarz (`#000`), helle Schrift. Wird über `html.dark` gesteuert; das Portal übernimmt die Wahl der Webseite.
+- **Texte ändern:** Deutsche Texte stehen in `index.html`/`main.js`. Jede Änderung braucht eine passende Zeile in `assets/js/i18n/polish.js` (EN/RU), sonst bleibt der Text in anderen Sprachen deutsch.
+- Die Rechtsklick-/Entwickler-Sperre wurde entfernt (kein echter Schutz, aber schlecht für Bedienung und Barrierefreiheit).

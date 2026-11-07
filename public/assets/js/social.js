@@ -621,7 +621,7 @@
     function openComposer() {
         if (!isIn()) return needLogin();
         let data = '';
-        const o = openModal(`<h2 style="margin:0 0 .8rem;font-family:'Playfair Display',serif;font-weight:500">Neuer Post</h2>
+        const o = openModal(`<h2 style="margin:0 0 .8rem;font-family:'Cormorant Garamond',serif;font-weight:500">Neuer Post</h2>
             <label class="kbs-drop" for="kbs-file" id="kbs-drop"><i class="far fa-image"></i><span>Foto oder Video auswählen</span></label><input type="file" id="kbs-file" accept="image/*,video/*" hidden>
             <div class="kbs-vbox" id="kbs-vbox" hidden><div class="kbs-vinfo" id="kbs-vinfo"></div><div class="kbs-vbar" id="kbs-vbar" hidden><span id="kbs-vfill"></span></div><button type="button" class="kba-btn" id="kbs-vopt" hidden style="width:100%;margin-top:.5rem">Video optimieren</button></div>
             <small class="kbs-vhint">Video: höchstens 1:30 Minuten</small>

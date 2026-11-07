@@ -174,7 +174,7 @@ async function kbGallery() {
       <h2 class="font-serif text-3xl tracking-widest uppercase">Vorher / Nachher</h2></div>
       <div class="grid">${ba.map((x, i) => `<figure><div class="kb-ba" data-i="${i}"><img src="${kbEsc(x.before)}" alt="Vorher" loading="lazy"><img class="after" src="${kbEsc(x.after)}" alt="Nachher" loading="lazy"><span class="tag" style="left:8px">Vorher</span><span class="tag" style="right:8px">Nachher</span><div class="bar"></div><input type="range" min="0" max="100" value="50" aria-label="Vorher/Nachher"></div><figcaption class="text-center text-xs mt-2 text-gray-500">${kbEsc(x.label || '')}</figcaption></figure>`).join('')}</div>
       ${certs.length ? `<div class="text-center mt-12"><h2 class="font-serif text-2xl tracking-widest uppercase">Zertifikate</h2></div><div class="grid">${certs.map(c => `<figure><img src="${kbEsc(c.img)}" alt="${kbEsc(c.label || 'Zertifikat')}" loading="lazy" style="border-radius:1rem;width:100%"><figcaption class="text-center text-xs mt-2 text-gray-500">${kbEsc(c.label || '')}</figcaption></figure>`).join('')}</div>` : ''}`;
-    home.appendChild(sec);
+    home.insertBefore(sec, home.querySelector('.kb-cta-band'));
     sec.querySelectorAll('.kb-ba').forEach(el => { el.querySelector('input').oninput = e => { const v = e.target.value; el.querySelector('.after').style.clipPath = `inset(0 0 0 ${v}%)`; el.querySelector('.bar').style.left = v + '%'; }; });
 }
 

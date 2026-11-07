@@ -1,6 +1,6 @@
 /* Mitarbeiterportal – neues Design (v2). Wird nach portal-theme.css + responsive.css geladen. */
 :root{--ink:#14110d;--ink2:#1e1a15;--cream:#faf7f1;--line:#ece4d6;--gold:#C5A880;--gold-d:#a8895c;--ok:#1f9d55;--bad:#c0392b;--side:248px}
-body{background:var(--cream);color:var(--ink);font-family:'Montserrat',system-ui,sans-serif}
+body{background:var(--cream);color:var(--ink);font-family:'Jost',system-ui,sans-serif}
 
 /* ---------- Kopfleiste ---------- */
 #navbar{position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:1rem;background:rgba(20,17,13,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(197,168,128,.25);padding:.7rem max(1.25rem,env(safe-area-inset-left))}
@@ -16,7 +16,7 @@ body{background:var(--cream);color:var(--ink);font-family:'Montserrat',system-ui
 .hero::after{display:none}
 .hero>*{max-width:1100px;margin-left:auto;margin-right:auto}
 .hero .eyebrow{display:inline-flex;gap:.5rem;align-items:center;color:var(--gold);font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;border:1px solid rgba(197,168,128,.35);border-radius:999px;padding:.4rem .9rem}
-.hero h1{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(1.8rem,4.5vw,3rem);color:#fff;margin:1rem auto .6rem}
+.hero h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(1.8rem,4.5vw,3rem);color:#fff;margin:1rem auto .6rem}
 .hero p{color:rgba(255,255,255,.6);max-width:640px;margin-left:auto;margin-right:auto;font-size:.95rem}
 .hero-divider{display:none}
 .hero-date{margin-top:1.2rem;display:inline-flex;gap:.5rem;align-items:center;color:var(--gold);font-size:.8rem;letter-spacing:.08em}
@@ -30,12 +30,12 @@ body{background:var(--cream);color:var(--ink);font-family:'Montserrat',system-ui
 .sec-title{display:flex;align-items:center;gap:.9rem}
 .sec-ico{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--gold),var(--gold-d));color:#fff;font-size:1.05rem;flex:none}
 .sec-kicker{display:block;font-size:.62rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-d);font-weight:600}
-.admin-tools-box .nav-title,.card .nav-title{font-family:'Playfair Display',serif;font-size:1.35rem;letter-spacing:.01em;text-transform:none;color:var(--ink);font-weight:500;margin:.1rem 0 0}
+.admin-tools-box .nav-title,.card .nav-title{font-family:'Cormorant Garamond',serif;font-size:1.35rem;letter-spacing:.01em;text-transform:none;color:var(--ink);font-weight:500;margin:.1rem 0 0}
 
 /* ---------- Login ---------- */
 .login-form{max-width:430px;margin:0 auto;padding:2.6rem 2.2rem;background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:0 30px 70px -30px rgba(20,17,13,.45);text-align:center}
 .kb-login-logo img{height:64px;width:auto;margin:0 auto 1rem}
-.login-form h2{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:500;letter-spacing:.04em;margin:.2rem 0}
+.login-form h2{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:500;letter-spacing:.04em;margin:.2rem 0}
 .kb-login-sub{color:#8a8175;font-size:.78rem;margin-bottom:1.5rem}
 .login-form input,.input-group input,.modal-box input,.modal-box select{width:100%;background:var(--cream);border:1.5px solid var(--line);border-radius:14px!important;padding:.9rem 1.1rem!important;font:inherit;font-size:.92rem;transition:.2s}
 .login-form input:focus,.input-group input:focus,.modal-box input:focus,.modal-box select:focus{outline:0;border-color:var(--gold);background:#fff;box-shadow:0 0 0 4px rgba(197,168,128,.2)}
@@ -69,7 +69,7 @@ body{background:var(--cream);color:var(--ink);font-family:'Montserrat',system-ui
 .coupon-manager{margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--line)}
 .coupon-manager-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap}
 .coupon-kicker{font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-d);font-weight:600}
-.coupon-manager-head h3{font-family:'Playfair Display',serif;font-weight:500;font-size:1.2rem;margin:.2rem 0}
+.coupon-manager-head h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.2rem;margin:.2rem 0}
 .coupon-manager-head p{color:#8a8175;font-size:.85rem;margin:0}
 .employee-coupon-row{border:1px solid var(--line);border-radius:14px;background:#fff}
 .danger-zone{margin-top:1.5rem;border:1px dashed #e4b3ac;border-radius:16px;padding:1rem 1.2rem;background:#fffaf9}
@@ -77,7 +77,7 @@ body{background:var(--cream);color:var(--ink);font-family:'Montserrat',system-ui
 
 /* ---------- Kalender ---------- */
 .pc-top{background:linear-gradient(160deg,var(--ink),var(--ink2));color:#fff;padding:1.5rem}
-.pc-title{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:500;color:#fff}
+.pc-title{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:500;color:#fff}
 .pc-kpi{background:rgba(255,255,255,.07);border:1px solid rgba(197,168,128,.28);border-radius:16px;color:#fff}
 .pc-kpi b{color:var(--gold)}
 .pc-bar{background:#fff;border-bottom:1px solid var(--line)}
@@ -96,7 +96,7 @@ body{background:var(--cream);color:var(--ink);font-family:'Montserrat',system-ui
 .stat-card{padding:1.4rem;position:relative}
 .stat-ico{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--cream);color:var(--gold-d);margin-bottom:.8rem}
 .stat-card h3{font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:#8a8175;font-weight:600}
-.stat-card p{font-family:'Playfair Display',serif;font-size:1.9rem;margin:.3rem 0 0}
+.stat-card p{font-family:'Cormorant Garamond',serif;font-size:1.9rem;margin:.3rem 0 0}
 .stat-card.revenue p{color:var(--ok)}
 .stat-card.loss p{color:var(--bad)}
 

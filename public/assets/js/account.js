@@ -145,7 +145,7 @@
         <div class="kba-card"><h2><i class="far fa-comments"></i> Nachricht an Kristina <span id="kba-unread"></span></h2>
             <div class="kba-chat" id="kba-chat"><div class="kba-empty">Lade …</div></div>
             <textarea id="kba-text" maxlength="1500" placeholder="Deine Nachricht …"></textarea><div class="kba-chatbtns"><button class="kba-btn" id="kba-send">Senden</button><button class="kba-btn ghost" id="kba-endchat" hidden><i class="fas fa-xmark"></i> Chat beenden</button></div><div class="kba-msg" id="kba-mnote"></div></div>
-        <div class="kba-card"><h2><i class="far fa-id-card"></i> Meine Daten <small style="font:400 .7rem Montserrat,sans-serif;color:#999">(nur für das Studio sichtbar)</small></h2>
+        <div class="kba-card"><h2><i class="far fa-id-card"></i> Meine Daten <small style="font:400 .7rem Jost,sans-serif;color:#999">(nur für das Studio sichtbar)</small></h2>
             <div class="kba-grid"><div><label for="kba-pn">Name</label><input id="kba-pn" value="${esc(profile.name)}" autocomplete="name"></div>
             <div><label for="kba-pp">Telefon</label><input id="kba-pp" type="tel" value="${esc(profile.phone)}" autocomplete="tel"></div>
             <div><label for="kba-pb">Geburtstag (optional)</label><input id="kba-pb" type="date" value="${esc(profile.birthday)}"></div>
@@ -250,7 +250,7 @@
         closeEditor();
         const locked = profile.bioLocked, o = document.createElement('div'); o.className = 'kbs-modal'; o.id = 'kba-editor';
         o.innerHTML = `<div class="kbs-sheet"><button class="kbs-x" aria-label="Schließen">&times;</button>
-            <h2 style="margin:0 0 1rem;font-family:'Playfair Display',serif;font-weight:500">Profil bearbeiten</h2>
+            <h2 style="margin:0 0 1rem;font-family:'Cormorant Garamond',serif;font-weight:500">Profil bearbeiten</h2>
             <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap"><div id="kbe-av">${avatar(profile)}</div>
                 <div><button class="kba-btn ghost" id="kbe-pick" style="margin:0"${profile.avatarLocked ? ' disabled' : ''}><i class="fas fa-camera"></i> Bild ändern</button>
                 ${profile.avatar ? '<button class="kba-btn ghost" id="kbe-rm" style="margin:0 0 0 .4rem">Entfernen</button>' : ''}<input type="file" id="kbe-file" accept="image/*" hidden></div></div>
@@ -361,8 +361,8 @@
             setTimeout(() => {
                 target.style.transition = 'opacity 0.4s ease'; target.style.opacity = '1';
                 pt.style.pointerEvents = 'none'; isTransitioning = false;
-            }, 600);
-        }, 500);
+            }, 200);
+        }, 60);
     }
     window.openAccount = () => switchTo('main');
     window.openCommunity = () => switchTo('community');

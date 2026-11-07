@@ -18,9 +18,9 @@ function initBootAnimation() {
                     if (navbar) navbar.classList.add('nav-visible');
                     triggerReveals();
                 }
-            }, 700);
+            }, 350);
         }
-    }, 2800);
+    }, 1100);
 }
 
 function refreshDateConstraints() {
@@ -42,7 +42,7 @@ if (document.readyState === 'loading') {
 
 function triggerReveals() {
     const items = document.querySelectorAll('.page-section.active .reveal-item');
-    items.forEach((el, i) => setTimeout(() => el.classList.add('revealed'), i * 120));
+    items.forEach((el, i) => setTimeout(() => el.classList.add('revealed'), Math.min(i, 10) * 60));
 }
 
 let isTransitioning = false;
@@ -59,49 +59,54 @@ function navigateTo(pageId) {
 }
 
 function performPageTransition(pageId) {
-    const pt = document.getElementById('page-transition');
-    pt.classList.remove('sweep-out');
-    pt.classList.add('sweep-in');
-    pt.style.pointerEvents = 'all';
-    setTimeout(() => {
-        document.querySelectorAll('.page-section').forEach(s => { s.classList.remove('active'); s.style.opacity = '0'; });
-        const target = document.getElementById('page-' + pageId);
-        if (target) { target.classList.add('active'); window.scrollTo({ top: 0, behavior: 'instant' }); }
+    document.querySelectorAll('.page-section').forEach(s => { s.classList.remove('active'); s.style.opacity = '0'; });
+    const target = document.getElementById('page-' + pageId);
+    if (target) {
+        target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'instant' });
         if (pageId === 'account' && window.KBAccount) KBAccount.render();
-        const cartEl = document.getElementById('cart-summary');
-        if (cartEl) { cartEl.classList.remove('expanded'); cartEl.classList.add('collapsed'); }
-        pt.classList.remove('sweep-in');
-        pt.classList.add('sweep-out');
-        setTimeout(() => {
-            if (target) {
-                target.style.transition = 'opacity 0.4s ease';
-                target.style.opacity = '1';
-                const reveals = target.querySelectorAll('.reveal-item');
-                reveals.forEach((el, i) => { el.classList.remove('revealed'); setTimeout(() => el.classList.add('revealed'), 80 + i * 110); });
-            }
-            pt.style.pointerEvents = 'none';
-            isTransitioning = false;
-        }, 600);
-    }, 500);
+        target.style.transition = 'none';
+        target.style.opacity = '0';
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+            target.style.transition = 'opacity 0.25s ease';
+            target.style.opacity = '1';
+            target.querySelectorAll('.reveal-item').forEach((el, i) => {
+                el.classList.remove('revealed');
+                setTimeout(() => el.classList.add('revealed'), 30 + Math.min(i, 10) * 45);
+            });
+        }));
+    }
+    const cartEl = document.getElementById('cart-summary');
+    if (cartEl) { cartEl.classList.remove('expanded'); cartEl.classList.add('collapsed'); }
+    document.querySelectorAll('#navbar [data-page]').forEach(a => a.classList.toggle('is-active', a.dataset.page === pageId));
+    document.title = getPageTitle(pageId);
+    isTransitioning = false;
     if (window.kbCloseMenu) kbCloseMenu();
+}
+
+// Einstieg von der Startseite direkt in den passenden Behandlungs-Reiter
+function openTreatment(tabId) {
+    if (currentPage !== 'behandlungen') navigateTo('behandlungen');
+    const b = document.querySelector('.treatment-tab[onclick*="\'' + tabId + '\'"]');
+    if (b) switchTab(tabId, b);
 }
 
 function getPageTitle(pageId) {
     const titles = {
-        'home': 'KRISTINA BEAUTY | Studio',
-        'treatments': 'KRISTINA BEAUTY | Preisliste',
-        'behandlungen': 'KRISTINA BEAUTY | Behandlungen',
-        'booking': 'KRISTINA BEAUTY | Buchung',
-        'reviews': 'KRISTINA BEAUTY | Bewertungen',
-        'calendar': 'KRISTINA BEAUTY | Kalender',
-        'contact': 'KRISTINA BEAUTY | Kontakt',
-        'legal': 'KRISTINA BEAUTY | Impressum',
-        'datenschutz': 'KRISTINA BEAUTY | Datenschutz',
-        'account': 'KRISTINA BEAUTY | Mein Konto',
-        'widerruf': 'KRISTINA BEAUTY | Widerruf',
-        'manage': 'KRISTINA BEAUTY | Termin verwalten'
+        'home': 'Kristina Beauty – Beauty-Studio in Wedel',
+        'treatments': 'Preisliste – Kristina Beauty',
+        'behandlungen': 'Behandlungen – Kristina Beauty',
+        'booking': 'Termin buchen – Kristina Beauty',
+        'reviews': 'Bewertungen – Kristina Beauty',
+        'calendar': 'Kalender – Kristina Beauty',
+        'contact': 'Kontakt – Kristina Beauty',
+        'legal': 'Impressum – Kristina Beauty',
+        'datenschutz': 'Datenschutz – Kristina Beauty',
+        'account': 'Mein Konto – Kristina Beauty',
+        'widerruf': 'Widerruf – Kristina Beauty',
+        'manage': 'Termin verwalten – Kristina Beauty'
     };
-    return titles[pageId] || 'KRISTINA BEAUTY';
+    return titles[pageId] || 'Kristina Beauty';
 }
 
 window.addEventListener('popstate', (e) => {
@@ -123,6 +128,8 @@ window.addEventListener('load', () => {
             document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
             target.classList.add('active');
             window.history.replaceState({ page: hash }, getPageTitle(hash), '#' + urlHash);
+            document.title = getPageTitle(hash);
+            document.querySelectorAll('#navbar [data-page]').forEach(a => a.classList.toggle('is-active', a.dataset.page === hash));
             if (window.KBAccount) KBAccount.render();
         }
         
@@ -130,7 +137,7 @@ window.addEventListener('load', () => {
             renderCalMonth();
         }
     } else {
-        window.history.replaceState({ page: 'home' }, 'KRISTINA BEAUTY | Studio', '#home');
+        window.history.replaceState({ page: 'home' }, getPageTitle('home'), '#home');
     }
 });
 
@@ -926,11 +933,10 @@ function initCalendarUI() {
     if (document.getElementById('cal-grid')) return;
 
     container.innerHTML = `
-        <div class="text-center mb-8 md:mb-14">
-            <span class="text-brand-gold text-[10px] font-bold tracking-[0.5em] uppercase block mb-4">Studio Kalender</span>
-            <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl mb-3 tracking-widest uppercase">Termine & Verfügbarkeit</h2>
-            <p class="text-gray-500 text-sm font-light">Wähle einen freien Tag und eine Zeit aus – deine Buchungsanfrage landet direkt bei Kristina.</p>
-            <div class="w-16 h-0.5 bg-brand-gold mx-auto mt-6 md:mt-8"></div>
+        <div class="kb-page-head">
+            <span class="kb-eyebrow">Studio Kalender</span>
+            <h1 class="font-serif">Termine & Verfügbarkeit</h1>
+            <p>Wähle einen freien Tag und eine Uhrzeit. Deine Anfrage geht direkt an mich.</p>
         </div>
 
         <div class="text-center mb-6">

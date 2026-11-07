@@ -1,0 +1,202 @@
+/* ==========================================================================
+   Mitarbeiterportal – ruhiges, helles Arbeitsdesign (passend zur Webseite)
+   Wird als letztes Stylesheet geladen und überschreibt portal-v2.css.
+   ========================================================================== */
+:root {
+  --ink: #1f1b17; --ink-soft: #5a534a; --paper: #faf7f2; --paper-2: #f2ece2; --card: #fff; --line: #e7dfd2;
+  --gold: #c5a880; --gold-d: #8a6a3f; --ok: #1d7a49; --bad: #b3372a; --warn: #a76a06;
+  --side: 232px; --ox: 1.25rem; --nav-h: 60px;
+}
+body { background: var(--paper); color: var(--ink); font-family: 'Jost', system-ui, sans-serif; font-size: 1rem; line-height: 1.55; }
+h1, h2, h3, .pc-title, .pc-label, .stat-card p, .pc-kpi b { font-family: 'Cormorant Garamond', Georgia, serif; }
+:focus-visible { outline: 2px solid var(--gold-d); outline-offset: 2px; box-shadow: none; }
+
+/* ---------- Kopfleiste ---------- */
+#navbar { position: sticky; top: 0; z-index: 100; height: var(--nav-h); padding: 0 1.25rem; background: rgba(250, 247, 242, .94) !important; border-bottom: 1px solid var(--line) !important; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+#navbar .nav-logo img { filter: none !important; height: 34px !important; width: auto !important; }
+#navbar .nav-title { color: var(--ink) !important; font-family: 'Jost', sans-serif; font-size: .95rem !important; font-weight: 500; letter-spacing: .01em !important; text-transform: none !important; margin-right: auto; padding-left: .9rem; border-left: 1px solid var(--line); margin-left: .5rem; }
+#navbar .kb-lang { background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; font-size: .8rem; padding: .4rem .7rem; margin: 0; }
+#navbar .nav-back, #navbar .nav-logout { display: inline-flex; align-items: center; gap: .5rem; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: transparent; font: 500 .875rem 'Jost', sans-serif; letter-spacing: 0; text-transform: none; padding: .5rem 1rem; cursor: pointer; text-decoration: none; transition: background .2s, color .2s, border-color .2s; }
+#navbar .nav-back:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+#navbar .nav-logout { display: none; color: var(--bad); border-color: rgba(179, 55, 42, .35); }
+body.kb-in #navbar .nav-logout { display: inline-flex; }
+#navbar .nav-logout:hover { background: var(--bad); color: #fff; border-color: var(--bad); }
+
+/* ---------- Kopfbereich ---------- */
+.hero { background: none !important; border: 0 !important; text-align: left !important; padding: 2.2rem 1.25rem 1rem !important; margin: 0 !important; }
+.hero > * { max-width: 1100px !important; margin: 0 auto !important; }
+.hero h1 { font-size: clamp(1.9rem, 4vw, 2.7rem) !important; color: var(--ink) !important; font-weight: 500; letter-spacing: -.005em !important; margin: 0 auto .4rem !important; animation: none; }
+.hero p { color: var(--ink-soft) !important; font-size: 1rem; margin: 0 auto !important; }
+.hero-date { display: flex !important; gap: .5rem; align-items: center; margin-top: .6rem !important; padding: 0; background: none; color: var(--ink-soft); font-size: .9rem; letter-spacing: 0; text-transform: none; width: auto !important; }
+.hero-date i { color: var(--gold-d); }
+
+/* ---------- Seitenaufbau ---------- */
+.kb-wrap { max-width: 1100px; margin: 0 auto !important; padding: 1rem 1.25rem 7.5rem !important; }
+.card, .admin-tools-box, .pc-card, .stat-card, .login-form, .modal-box { background: var(--card) !important; border: 1px solid var(--line) !important; border-radius: 14px !important; box-shadow: none !important; background-image: none !important; animation: none; }
+.card, .admin-tools-box, .pc-card { margin-bottom: 1.25rem; }
+.card-body, .admin-tools-box { padding: 1.5rem; }
+.sec-title { gap: .85rem; }
+.sec-ico { width: 40px !important; height: 40px !important; border-radius: 10px !important; background: var(--paper-2) !important; color: var(--gold-d) !important; border: 0 !important; }
+.sec-kicker, .coupon-kicker, .form-label { font-size: .75rem !important; letter-spacing: .1em !important; font-weight: 600 !important; color: var(--gold-d) !important; text-transform: uppercase; }
+.admin-tools-box .nav-title, .card .nav-title, .sec-title .nav-title { font-size: 1.6rem !important; line-height: 1.15; color: var(--ink) !important; font-weight: 500 !important; margin: .1rem 0 0 !important; }
+.text-muted, .coupon-manager-head p, .pc-sub, .pc-hint { color: var(--ink-soft) !important; }
+
+/* ---------- Anmeldung ---------- */
+.login-form { max-width: 420px; margin: 1.5rem auto 2rem !important; padding: 2.2rem 2rem !important; text-align: left; }
+.login-form h2 { font-size: 2rem; font-weight: 500; letter-spacing: 0; margin: 0 0 .2rem; }
+.kb-login-sub { color: var(--ink-soft) !important; font-size: .9rem !important; letter-spacing: 0 !important; text-transform: none !important; font-weight: 400 !important; margin-bottom: 1.4rem; }
+.kb-login-logo { background: none !important; border: 0 !important; padding: 0 !important; margin: 0 0 1.2rem !important; display: block !important; }
+.kb-login-logo img { height: 44px !important; width: auto !important; filter: none !important; }
+.login-form input, .input-group input, .modal-box input, .modal-box select, .form-input { background: var(--card) !important; border: 1px solid #cfc6b6 !important; border-radius: 10px !important; padding: .8rem 1rem !important; font-size: 1rem !important; color: var(--ink); }
+.login-form input:focus, .input-group input:focus, .modal-box input:focus, .modal-box select:focus { border-color: var(--ink) !important; box-shadow: 0 0 0 3px rgba(31, 27, 23, .08) !important; outline: 0; }
+.kb-eye { color: var(--ink-soft); }
+.login-error { color: var(--bad); font-size: .9rem; }
+
+/* ---------- Schaltflächen ---------- */
+.btn { border-radius: 999px !important; font: 500 .875rem 'Jost', sans-serif !important; letter-spacing: .01em !important; text-transform: none !important; padding: .7rem 1.3rem; border: 1px solid #cfc6b6; background: var(--card); color: var(--ink); transition: background .2s, color .2s, border-color .2s; box-shadow: none !important; transform: none !important; }
+.btn:hover { border-color: var(--ink); }
+.btn-sm { padding: .5rem 1rem; font-size: .84rem !important; min-height: 38px; }
+.btn-gold { background: var(--ink) !important; border-color: var(--ink) !important; color: #fff !important; }
+.btn-gold:hover { background: var(--gold-d) !important; border-color: var(--gold-d) !important; filter: none; }
+.btn-ghost { background: transparent; }
+.btn-danger-soft { background: var(--card); border-color: rgba(179, 55, 42, .4); color: var(--bad); }
+.btn-danger-soft:hover { background: var(--bad); color: #fff; border-color: var(--bad); }
+.btn-full { width: 100%; margin-top: 1rem; }
+#navbar .nav-logout, .btn-logout { box-shadow: none; }
+
+/* ---------- Werkzeuge ---------- */
+.tool-tiles { gap: 1rem; }
+.tool-tile { background: var(--paper) !important; border: 1px solid var(--line) !important; border-radius: 12px !important; padding: 1.2rem !important; transform: none !important; box-shadow: none !important; }
+.tile-icon { display: none !important; }
+.last-code-display { background: var(--card); border: 1px dashed var(--gold-d); border-radius: 10px; font-size: 1.3rem; letter-spacing: .08em; }
+.coupon-manager { background: none !important; border: 0 !important; border-top: 1px solid var(--line) !important; border-radius: 0 !important; padding: 1.5rem 0 0 !important; margin-top: 1.5rem; }
+.coupon-manager-head h3 { font-size: 1.4rem; font-weight: 500; }
+.employee-coupon-row { border: 1px solid var(--line) !important; border-radius: 10px !important; background: var(--card); transform: none !important; box-shadow: none !important; }
+.danger-zone { border-radius: 10px; background: var(--card); border: 1px dashed rgba(179, 55, 42, .4); }
+.danger-zone summary { font-size: .875rem; letter-spacing: 0; text-transform: none; font-weight: 500; color: var(--bad); }
+
+/* ---------- Kalender ---------- */
+.pc-top { background: var(--paper-2) !important; color: var(--ink) !important; border-radius: 0 !important; border-bottom: 1px solid var(--line); padding: 1.3rem 1.5rem; }
+.pc-title { color: var(--ink) !important; font-size: 1.7rem !important; font-weight: 500; }
+.pc-title i { color: var(--gold-d) !important; }
+.pc-kpi { background: var(--card) !important; border: 1px solid var(--line) !important; border-radius: 10px !important; color: var(--ink) !important; transform: none !important; }
+.pc-kpi b { color: var(--ink) !important; font-size: 1.7rem; font-weight: 500; }
+.pc-kpi span { font-size: .72rem; letter-spacing: .06em; color: var(--ink-soft); text-transform: none; font-weight: 500; }
+.pc-kpi.alert { background: #fff6e3 !important; border-color: #e6b659 !important; }
+.pc-kpi.alert b { color: var(--warn) !important; }
+.pc-bar { background: var(--card); }
+.pc-label { font-size: 1.35rem; font-weight: 500; }
+.pc-arrow { border-radius: 50%; color: var(--ink); border: 1px solid var(--line); }
+.pc-arrow:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+.pc-seg { background: var(--paper-2); border-radius: 999px; }
+.pc-seg button { font: 500 .84rem 'Jost', sans-serif; letter-spacing: 0; text-transform: none; border-radius: 999px; color: var(--ink-soft); }
+.pc-seg button.on { background: var(--ink); color: #fff; box-shadow: none; }
+.pc-chip { font: 500 .8rem 'Jost', sans-serif; letter-spacing: 0; text-transform: none; border-radius: 999px; }
+.pc-chip.on { background: var(--card); color: var(--ink); border-color: var(--ink); }
+.pc-wd { font-size: .75rem; letter-spacing: .08em; color: var(--ink-soft); }
+.pc-day { border-radius: 10px !important; transform: none !important; box-shadow: none !important; background: var(--card); }
+.pc-day:hover { border-color: var(--ink); background: var(--card); }
+.pc-day.today { border: 1px solid var(--gold-d) !important; box-shadow: inset 0 0 0 1px var(--gold-d) !important; }
+.pc-day.today .pc-num { background: var(--ink); }
+.pc-day.sel { background: var(--paper-2) !important; border-color: var(--ink) !important; }
+.pc-pill { font-size: .72rem; }
+.pc-panel { background: var(--paper); }
+.pc-item { border-radius: 10px; }
+.pc-it-time { color: var(--ink); }
+.pc-badge { font-size: .72rem; letter-spacing: .04em; }
+
+/* ---------- Anfragen / Buchungen ---------- */
+.booking-item { border-radius: 10px !important; border: 1px solid var(--line) !important; border-left: 4px solid var(--gold) !important; transform: none !important; box-shadow: none !important; background: var(--card); }
+.booking-item:hover { border-color: var(--ink) !important; border-left-color: var(--gold) !important; }
+.booking-contact, .booking-notes { font-size: .84rem; }
+.empty-msg { color: var(--ink-soft); padding: 1rem 0; }
+
+/* ---------- Zahlen ---------- */
+.stats-grid { gap: 1rem; }
+.stat-card { padding: 1.3rem !important; transform: none !important; }
+.stat-ico { display: none !important; }
+.stat-card h3 { padding: 0 !important; font-size: .78rem !important; letter-spacing: .06em !important; text-transform: none !important; color: var(--ink-soft) !important; font-weight: 500 !important; }
+.stat-card p { font-size: 2.2rem !important; font-weight: 500; margin-top: .35rem; color: var(--ink); }
+.stat-card.revenue p { color: var(--ok) !important; }
+.stat-card.loss p { color: var(--bad) !important; }
+
+/* ---------- Navigation der Bereiche: Handy/Tablet unten ---------- */
+.kb-tabbar { position: fixed; left: 0 !important; right: 0 !important; bottom: 0 !important; transform: none !important; width: 100% !important; max-width: none !important; border-radius: 0 !important; background: rgba(255, 255, 255, .97) !important; border: 0 !important; border-top: 1px solid var(--line) !important; padding: .3rem max(.4rem, env(safe-area-inset-left)) calc(.3rem + env(safe-area-inset-bottom)) !important; gap: 0 !important; box-shadow: none; display: flex; justify-content: flex-start; }
+.kb-tabbar button { color: var(--ink-soft) !important; background: none !important; border-radius: 10px !important; flex: 1 0 auto; min-width: 72px !important; gap: .2rem; padding: .5rem .4rem !important; box-shadow: none !important; }
+.kb-tabbar button i { font-size: 1.05rem; }
+.kb-tabbar button span { font-size: .72rem; letter-spacing: 0; text-transform: none; font-weight: 500; }
+.kb-tabbar button.on { color: var(--ink) !important; background: var(--paper-2) !important; box-shadow: none !important; }
+.kb-tabbar button.on i { color: var(--gold-d); }
+
+/* ---------- Desktop: feste Seitenleiste ---------- */
+@media (min-width: 1100px) {
+  .kb-tabbar { top: var(--nav-h) !important; bottom: 0 !important; left: 0 !important; right: auto !important; width: var(--side) !important; flex-direction: column !important; justify-content: flex-start; align-items: stretch; gap: .15rem !important; padding: 1.25rem .75rem !important; border-top: 0 !important; border-right: 1px solid var(--line) !important; background: var(--card) !important; overflow-y: auto; }
+  .kb-tabbar button { flex: 0 0 auto; flex-direction: row !important; justify-content: flex-start; align-items: center; gap: .8rem !important; width: 100%; min-width: 0 !important; padding: .75rem .9rem !important; }
+  .kb-tabbar button i { width: 1.3rem; text-align: center; }
+  .kb-tabbar button span { font-size: .95rem; }
+  body.kb-in .hero, body.kb-in .kb-wrap, body.kb-in footer { margin-left: var(--side) !important; }
+  body.kb-in .hero { padding-left: 2.5rem !important; padding-right: 2.5rem !important; }
+  body.kb-in .hero > * { margin-left: 0 !important; }
+  body.kb-in .kb-wrap { max-width: none !important; padding: 1rem 2.5rem 4rem !important; }
+  body.kb-in .kb-wrap > #portal-content { max-width: 1100px; }
+  body:not(.kb-in) .kb-tabbar { display: none !important; }
+}
+@media (max-width: 1099px) { .kb-wrap { padding-bottom: 6.5rem !important; } }
+@media (max-width: 640px) {
+  #navbar .nav-title { display: none; }
+  #navbar .nav-back span, #navbar .nav-back { padding: .5rem .8rem; }
+  .hero { padding: 1.5rem 1rem .5rem !important; }
+  .kb-wrap { padding-left: 1rem !important; padding-right: 1rem !important; }
+  .card-body, .admin-tools-box { padding: 1.1rem; }
+}
+
+/* ---------- Modal, Meldungen, Fuß ---------- */
+.modal-box { border-radius: 14px !important; }
+.modal-box h3 { font-size: 1.6rem; font-weight: 500; }
+.modal-box label { font-size: .78rem; letter-spacing: .04em; text-transform: none; color: var(--ink-soft); font-weight: 500; }
+.toast-msg { background: var(--ink); border: 0; border-radius: 10px; font-size: .9rem; }
+footer { margin-top: 1rem; padding: 1.5rem 1rem 7rem; text-align: center; font-size: .84rem; letter-spacing: 0; text-transform: none; color: var(--ink-soft); }
+footer a { color: var(--gold-d); }
+@media (min-width: 1100px) { footer { padding-bottom: 2rem; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ---------- Dark Mode (übernimmt die Wahl der Webseite) ---------- */
+html.dark { color-scheme: dark; --ink: #f4f1ea; --ink-soft: #bdb8ad; --paper: #000; --paper-2: #0b0b0b; --card: #0e0e0e; --line: #262626; --gold-d: #d9bd8f; --ok: #4cc58a; --bad: #ff8a7a; --warn: #f0b24a; }
+html.dark body { background: #000; color: var(--ink); }
+html.dark #navbar { background: rgba(0,0,0,.92) !important; }
+html.dark #navbar .nav-logo img { filter: invert(1) brightness(1.1) !important; }
+html.dark .kb-login-logo img { filter: invert(1) brightness(1.1) !important; }
+html.dark #navbar .nav-back:hover { background: var(--gold); color: #14110d; border-color: var(--gold); }
+html.dark .btn { background: #0a0a0a; border-color: #333; color: var(--ink); }
+html.dark .btn:hover { border-color: var(--gold); }
+html.dark .btn-gold { background: var(--gold) !important; border-color: var(--gold) !important; color: #14110d !important; }
+html.dark .btn-gold:hover { background: #e3cba3 !important; border-color: #e3cba3 !important; }
+html.dark .btn-danger-soft { background: transparent; border-color: rgba(255,138,122,.45); color: var(--bad); }
+html.dark .login-form input, html.dark .input-group input, html.dark .modal-box input, html.dark .modal-box select, html.dark .form-input { background: #0a0a0a !important; border-color: #333 !important; color: var(--ink) !important; }
+html.dark .tool-tile, html.dark .pc-panel { background: #070707 !important; }
+html.dark .pc-top { background: #0b0b0b !important; }
+html.dark .pc-kpi, html.dark .pc-day, html.dark .pc-bar, html.dark .booking-item, html.dark .employee-coupon-row, html.dark .danger-zone, html.dark .last-code-display { background: var(--card) !important; color: var(--ink); }
+html.dark .pc-kpi.alert { background: #231a07 !important; border-color: #7a5a1c !important; }
+html.dark .pc-day.sel { background: #17140f !important; }
+html.dark .pc-seg { background: #0b0b0b; }
+html.dark .pc-seg button.on, html.dark .pc-chip.on { background: var(--gold); color: #14110d; border-color: var(--gold); }
+html.dark .pc-day.today .pc-num { background: var(--gold); color: #14110d; }
+html.dark .kb-tabbar { background: rgba(0,0,0,.97) !important; }
+html.dark .kb-tabbar button.on { background: #17140f !important; color: var(--ink) !important; }
+html.dark .sec-ico { background: #17140f !important; }
+html.dark .toast-msg { background: #f4f1ea; color: #14110d; }
+html.dark .modal-overlay { background: rgba(0,0,0,.75); }
+html.dark footer, html.dark .text-muted { color: var(--ink-soft) !important; }
+.stat-card h3 { font-family: 'Jost', sans-serif !important; font-size: .9rem !important; }
+.pc-sub { font-size: .9rem !important; }
+.coupon-manager-head h3 { font-family: 'Cormorant Garamond', Georgia, serif; }
+html.dark .pc-arrow { background: #0a0a0a; color: var(--ink); border-color: #333; }
+html.dark .pc-card * { border-color: #262626; }
+html.dark .pc-wd { color: var(--ink-soft); }
+@media (max-width: 640px) {
+  #navbar { gap: .5rem; padding: 0 .75rem; }
+  #navbar .nav-back, #navbar .nav-logout { font-size: 0 !important; gap: 0; padding: .6rem .75rem; min-width: 40px; justify-content: center; }
+  #navbar .nav-back i, #navbar .nav-logout i { font-size: 1rem; }
+  #navbar .nav-logo { margin-right: auto; }
+  #navbar .nav-logo img { height: 28px !important; }
+}
