@@ -7,14 +7,14 @@ function kbBars(rows, fmt = eur) {
   const max = Math.max(1, ...rows.map(r => r[1]));
   return rows.length ? rows.map(([l, v]) => `<div style="display:flex;align-items:center;gap:.6rem;margin:.28rem 0;font-size:11px">
     <div style="width:130px;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(l)}">${esc(l)}</div>
-    <div style="flex:1;background:#f4efe6;border-radius:6px;height:14px"><div style="width:${Math.max(2, v / max * 100)}%;height:100%;background:var(--gold);border-radius:6px"></div></div>
+    <div style="flex:1;background:var(--tint);border-radius:6px;height:14px"><div style="width:${Math.max(2, v / max * 100)}%;height:100%;background:var(--gold);border-radius:6px"></div></div>
     <div style="width:70px;text-align:right;font-weight:700">${fmt(v)}</div></div>`).join('') : '<div class="empty-msg">Noch keine Daten.</div>';
 }
 function kbColumns(rows) {
   const max = Math.max(1, ...rows.map(r => r[1]));
   return `<div style="display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:10px">${rows.map(([l, v]) =>
     `<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%" title="${esc(l)}: ${eur(v)}">
-      <div style="font-size:8px;color:#888">${v ? Math.round(v) : ''}</div><div style="width:100%;height:${v / max * 100}%;min-height:${v ? 3 : 0}px;background:var(--gold);border-radius:5px 5px 0 0"></div>
+      <div style="font-size:8px;color:var(--ink-soft)">${v ? Math.round(v) : ''}</div><div style="width:100%;height:${v / max * 100}%;min-height:${v ? 3 : 0}px;background:var(--gold);border-radius:5px 5px 0 0"></div>
       <div style="font-size:9px;margin-top:3px">${esc(l)}</div></div>`).join('')}</div>`;
 }
 const custKey = (b) => (b.email || '').trim().toLowerCase() || (b.phone || '').replace(/\D/g, '').slice(-14) || (b.name || '').toLowerCase();

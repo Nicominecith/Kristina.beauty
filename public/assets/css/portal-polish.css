@@ -200,3 +200,13 @@ html.dark .pc-wd { color: var(--ink-soft); }
   #navbar .nav-logo { margin-right: auto; }
   #navbar .nav-logo img { height: 28px !important; }
 }
+
+/* ---------- Theme-Variablen für Inline-Farben aus den Portal-Skripten ---------- */
+:root { --tint: #faf6ee; --line-2: #e3dccd; }
+html.dark { --tint: #17140f; --line-2: #333333; }
+.kbs-song { color: var(--ink); }
+html.dark input, html.dark textarea, html.dark select { background: #0a0a0a; color: var(--ink); border-color: #333; }
+html.dark input::placeholder, html.dark textarea::placeholder { color: #77736b; }
+html.dark b, html.dark strong { color: inherit; }
+.kb-tabbar { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.kb-tabbar::-webkit-scrollbar { display: none; }

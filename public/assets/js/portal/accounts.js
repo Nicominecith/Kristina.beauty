@@ -18,23 +18,23 @@ function kbaRender() {
 
   const threads = KBA.threads.length ? KBA.threads.map(t => {
     const open = KBA.open === t.id, last = (t.items || []).slice(-1)[0];
-    return `<div style="border:1px solid #eee6d8;border-radius:14px;padding:.8rem 1rem;margin-bottom:.6rem">
+    return `<div style="border:1px solid var(--line-2);border-radius:14px;padding:.8rem 1rem;margin-bottom:.6rem">
       <div style="display:flex;justify-content:space-between;gap:.6rem;cursor:pointer" onclick="kbaToggle('${esc(t.id)}')">
         <div><b>${esc(t.name || t.email)}</b> ${t.sUnread ? `<span style="background:#b4433a;color:#fff;border-radius:9px;padding:1px 7px;font-size:10px;font-weight:700">${t.sUnread} neu</span>` : ''}
-        <div style="font-size:12px;color:#888;margin-top:2px">${esc(t.email || '')} · ${dt(t.updatedAt)}</div>
-        ${!open && last ? `<div style="font-size:12px;margin-top:4px;color:#555">${last.from === 's' ? 'Du: ' : ''}${esc(last.text.slice(0, 90))}${last.text.length > 90 ? '…' : ''}</div>` : ''}</div>
+        <div style="font-size:12px;color:var(--ink-soft);margin-top:2px">${esc(t.email || '')} · ${dt(t.updatedAt)}</div>
+        ${!open && last ? `<div style="font-size:12px;margin-top:4px;color:var(--ink-soft)">${last.from === 's' ? 'Du: ' : ''}${esc(last.text.slice(0, 90))}${last.text.length > 90 ? '…' : ''}</div>` : ''}</div>
         <i class="fas fa-chevron-${open ? 'up' : 'down'}" style="color:#C5A880;margin-top:4px"></i></div>
-      ${open ? `<div style="margin-top:.7rem;max-height:260px;overflow:auto;display:flex;flex-direction:column;gap:.4rem">${(t.items || []).map(m => m.from === 'x' ? `<div style="align-self:center;font-size:11px;color:#999;font-style:italic;padding:.2rem .6rem">${esc(m.text)} · ${dt(m.at)}</div>` : `<div style="align-self:${m.from === 's' ? 'flex-end' : 'flex-start'};max-width:85%;padding:.5rem .75rem;border-radius:14px;font-size:13px;white-space:pre-wrap;word-break:break-word;background:${m.from === 's' ? '#C5A880' : '#f4efe6'};color:${m.from === 's' ? '#fff' : '#222'}">${esc(m.text)}<div style="font-size:9px;opacity:.65;margin-top:3px">${m.from === 's' ? 'Du' : esc(t.name || 'Kunde')} · ${dt(m.at)}</div></div>`).join('')}</div>
-        <textarea id="kba-r-${esc(t.id)}" rows="2" placeholder="Antwort schreiben …" style="width:100%;box-sizing:border-box;margin-top:.6rem;border:1px solid #e3dccd;border-radius:10px;padding:.6rem;font:inherit">${esc(KBA.drafts[t.id] || '')}</textarea>
+      ${open ? `<div style="margin-top:.7rem;max-height:260px;overflow:auto;display:flex;flex-direction:column;gap:.4rem">${(t.items || []).map(m => m.from === 'x' ? `<div style="align-self:center;font-size:11px;color:var(--ink-soft);font-style:italic;padding:.2rem .6rem">${esc(m.text)} · ${dt(m.at)}</div>` : `<div style="align-self:${m.from === 's' ? 'flex-end' : 'flex-start'};max-width:85%;padding:.5rem .75rem;border-radius:14px;font-size:13px;white-space:pre-wrap;word-break:break-word;background:${m.from === 's' ? '#C5A880' : 'var(--tint)'};color:${m.from === 's' ? '#1f1b17' : 'var(--ink)'}">${esc(m.text)}<div style="font-size:9px;opacity:.65;margin-top:3px">${m.from === 's' ? 'Du' : esc(t.name || 'Kunde')} · ${dt(m.at)}</div></div>`).join('')}</div>
+        <textarea id="kba-r-${esc(t.id)}" rows="2" placeholder="Antwort schreiben …" style="width:100%;box-sizing:border-box;margin-top:.6rem;border:1px solid var(--line-2);border-radius:10px;padding:.6rem;font:inherit">${esc(KBA.drafts[t.id] || '')}</textarea>
         <button class="btn btn-gold btn-sm" style="margin-top:.4rem" onclick="kbaReply('${esc(t.id)}')"><i class="fas fa-paper-plane"></i> Antworten</button>` : ''}</div>`;
   }).join('') : '<div class="empty-msg">Noch keine Nachrichten von Kunden.</div>';
 
-  const list = accs.length ? accs.map(a => `<div style="display:flex;gap:.9rem;align-items:flex-start;border:1px solid #eee6d8;border-radius:14px;padding:.8rem 1rem;margin-bottom:.6rem;flex-wrap:wrap">
+  const list = accs.length ? accs.map(a => `<div style="display:flex;gap:.9rem;align-items:flex-start;border:1px solid var(--line-2);border-radius:14px;padding:.8rem 1rem;margin-bottom:.6rem;flex-wrap:wrap">
       <div style="cursor:${a.avatar ? 'zoom-in' : 'default'}" ${a.avatar ? `onclick="kbaZoom('${esc(a.id)}')"` : ''}>${kbaAvatar(a, 64)}</div>
       <div style="flex:1;min-width:190px"><b>${esc(a.name)}</b> ${a.banned ? '<span style="background:#b4433a;color:#fff;border-radius:9px;padding:1px 7px;font-size:10px">gesperrt</span>' : ''}${a.avatarLocked ? '<span style="background:#8a6a00;color:#fff;border-radius:9px;padding:1px 7px;font-size:10px;margin-left:4px">Bild gesperrt</span>' : ''}${a.bioLocked ? '<span style="background:#8a6a00;color:#fff;border-radius:9px;padding:1px 7px;font-size:10px;margin-left:4px">Bio gesperrt</span>' : ''}
-        <div style="font-size:12px;color:#777;word-break:break-all">${esc(a.email)}${a.phone ? ' · ' + esc(a.phone) : ''}</div>
-        ${a.bio || Object.keys(a.links || {}).length ? `<div style="font-size:12px;margin-top:6px;padding:.5rem .7rem;background:#faf6ee;border-radius:10px;white-space:pre-wrap;word-break:break-word"><b>Bio:</b> ${esc(a.bio || '–')}${Object.keys(a.links || {}).length ? `<div style="margin-top:4px;color:#8a6f45">${Object.entries(a.links).map(([k, v]) => `${esc(k)}: ${esc(v)}`).join('<br>')}</div>` : ''}</div>` : ''}
-        <div style="font-size:11px;color:#aaa;margin-top:2px">Registriert ${dt(a.createdAt)}${a.lastLogin ? ' · zuletzt ' + dt(a.lastLogin) : ''}${a.resetAt ? ' · Profil zurückgesetzt ' + dt(a.resetAt) : ''}</div>
+        <div style="font-size:12px;color:var(--ink-soft);word-break:break-all">${esc(a.email)}${a.phone ? ' · ' + esc(a.phone) : ''}</div>
+        ${a.bio || Object.keys(a.links || {}).length ? `<div style="font-size:12px;margin-top:6px;padding:.5rem .7rem;background:var(--tint);color:var(--ink);border-radius:10px;white-space:pre-wrap;word-break:break-word"><b>Bio:</b> ${esc(a.bio || '–')}${Object.keys(a.links || {}).length ? `<div style="margin-top:4px;color:var(--gold-d)">${Object.entries(a.links).map(([k, v]) => `${esc(k)}: ${esc(v)}`).join('<br>')}</div>` : ''}</div>` : ''}
+        <div style="font-size:11px;color:var(--ink-soft);margin-top:2px">Registriert ${dt(a.createdAt)}${a.lastLogin ? ' · zuletzt ' + dt(a.lastLogin) : ''}${a.resetAt ? ' · Profil zurückgesetzt ' + dt(a.resetAt) : ''}</div>
         <div style="display:flex;gap:.35rem;flex-wrap:wrap;margin-top:.55rem">
           <button class="btn btn-danger-soft btn-sm" onclick="kbaResetProfile('${esc(a.id)}')"><i class="fas fa-user-slash"></i> Profil zurücksetzen</button>
           ${a.avatarLocked ? `<button class="btn btn-ghost btn-sm" onclick="kbaAct('admin_avatar_lock','${esc(a.id)}',{locked:false})">Bild freigeben</button>` : (a.avatar ? `<button class="btn btn-ghost btn-sm" onclick="kbaAct('admin_avatar_lock','${esc(a.id)}',{locked:true})">Nur Bild entfernen + sperren</button>` : '')}
@@ -50,9 +50,9 @@ function kbaRender() {
     <div class="sec-title" style="margin-bottom:1rem"><span class="sec-ico"><i class="fas fa-user-shield"></i></span><div><span class="sec-kicker">Mein Zugang</span><h2 class="nav-title">Account-Name &amp; Passwort</h2></div></div>
     <p class="text-muted" style="margin-bottom:.8rem">Ändere hier deinen Mitarbeiter-Account-Name und dein Passwort. Zur Sicherheit brauchst du das aktuelle Passwort.</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.6rem">
-      <input id="kbs-user" placeholder="Account-Name" value="${esc(KBA.username)}" autocomplete="username" style="padding:.7rem;border:1px solid #e3dccd;border-radius:10px;font:inherit">
-      <input id="kbs-new" type="password" placeholder="Neues Passwort (leer = behalten)" autocomplete="new-password" style="padding:.7rem;border:1px solid #e3dccd;border-radius:10px;font:inherit">
-      <input id="kbs-cur" type="password" placeholder="Aktuelles Passwort *" autocomplete="current-password" style="padding:.7rem;border:1px solid #e3dccd;border-radius:10px;font:inherit"></div>
+      <input id="kbs-user" placeholder="Account-Name" value="${esc(KBA.username)}" autocomplete="username" style="padding:.7rem;border:1px solid var(--line-2);border-radius:10px;font:inherit">
+      <input id="kbs-new" type="password" placeholder="Neues Passwort (leer = behalten)" autocomplete="new-password" style="padding:.7rem;border:1px solid var(--line-2);border-radius:10px;font:inherit">
+      <input id="kbs-cur" type="password" placeholder="Aktuelles Passwort *" autocomplete="current-password" style="padding:.7rem;border:1px solid var(--line-2);border-radius:10px;font:inherit"></div>
     <button class="btn btn-gold btn-sm" style="margin-top:.8rem" onclick="kbaStaffSave()"><i class="fas fa-floppy-disk"></i> Speichern</button>
   </div></div>
 
@@ -63,7 +63,7 @@ function kbaRender() {
   <div class="card" style="margin-top:2rem"><div class="card-body">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem">
       <div class="sec-title"><span class="sec-ico"><i class="fas fa-users"></i></span><div><span class="sec-kicker">Konten (${KBA.accounts.length})</span><h2 class="nav-title">Kundenkonten</h2></div></div>
-      <input id="kba-q" placeholder="Suchen …" value="${esc(KBA.q || '')}" oninput="KBA.q=this.value;kbaRender()" style="padding:.6rem .8rem;border:1px solid #e3dccd;border-radius:10px;font:inherit;max-width:220px"></div>
+      <input id="kba-q" placeholder="Suchen …" value="${esc(KBA.q || '')}" oninput="KBA.q=this.value;kbaRender()" style="padding:.6rem .8rem;border:1px solid var(--line-2);border-radius:10px;font:inherit;max-width:220px"></div>
     <p class="text-muted" style="margin-bottom:1rem">Bei unpassenden Profilbildern oder Bios (z. B. extremistische Symbole): <b>Bio löschen</b> entfernt Bio und Links und sperrt weitere Änderungen. <b>Profil zurücksetzen</b> entfernt zusätzlich Bild, Namen und Angaben. Bei Wiederholung: Konto sperren. Unpassende Posts löschst du unten unter „Community“.</p>${list}
   </div></div>`;
   const tb = document.querySelector('#kb-tabbar button[data-t="kb-accounts"] span'); if (tb) tb.textContent = unread ? `Konten (${unread})` : 'Konten';
