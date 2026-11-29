@@ -189,10 +189,12 @@ function toggleFaq(btn) {
     if (!isOpen) item.classList.add('open');
 }
 
-let openTip = null, tipHideTimeout = null;
-function showTip(id) { clearTimeout(tipHideTimeout); if (openTip && openTip !== id) hideTip(openTip); const el = document.getElementById(id); if (el) { el.classList.remove('hidden'); el.classList.add('visible'); } openTip = id; }
-function hideTip(id) { tipHideTimeout = setTimeout(() => { const el = document.getElementById(id); if (el) { el.classList.add('hidden'); el.classList.remove('visible'); } if (openTip === id) openTip = null; }, 150); }
-function toggleTip(id) { const el = document.getElementById(id); if (!el) return; if (el.classList.contains('hidden')) showTip(id); else { el.classList.add('hidden'); el.classList.remove('visible'); } openTip = null; }
+let openTip = null, tipHideTimeout = null, tipShownAt = 0;
+const tipCanHover = () => window.matchMedia('(hover: hover)').matches;
+function closeTip(id) { const el = document.getElementById(id); if (el) { el.classList.add('hidden'); el.classList.remove('visible'); } if (openTip === id) openTip = null; }
+function showTip(id) { clearTimeout(tipHideTimeout); if (openTip && openTip !== id) closeTip(openTip); const el = document.getElementById(id); if (el) { el.classList.remove('hidden'); el.classList.add('visible'); } openTip = id; tipShownAt = Date.now(); }
+function hideTip(id) { if (!tipCanHover()) return; tipHideTimeout = setTimeout(() => closeTip(id), 150); }   // Touch: nur per Tipp öffnen/schließen
+function toggleTip(id) { const el = document.getElementById(id); if (!el) return; if (el.classList.contains('hidden')) { showTip(id); return; } if (Date.now() - tipShownAt < 450) { clearTimeout(tipHideTimeout); return; } closeTip(id); }
 document.addEventListener('click', (e) => { if (openTip && !e.target.closest('.price-item')) { const el = document.getElementById(openTip); if (el) { el.classList.add('hidden'); el.classList.remove('visible'); } openTip = null; } });
 
 const fullPriceListData = [

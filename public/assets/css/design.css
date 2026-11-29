@@ -492,6 +492,10 @@ html.dark .price-tooltip { box-shadow: 0 12px 32px rgba(0, 0, 0, .6) !important;
 .price-tooltip li { color: var(--ink-soft) !important; font-size: .86rem !important; font-weight: 400 !important; }
 .price-tooltip li span { background: var(--gold) !important; }
 
+/* Offenes „Enthält“-Fenster liegt über den Nachbarkarten (jede Karte ist ein eigener Stapel) */
+.price-card { position: relative; }
+.price-card:has(.price-tooltip.visible), .price-card:focus-within { z-index: 40; }
+
 /* Hinweis unter der Liste */
 #page-treatments .kb-page-head + div + p { font-size: .85rem; color: var(--ink-soft); }
 @media (prefers-reduced-motion: reduce) { .price-item, .price-info { transition: none; } }
