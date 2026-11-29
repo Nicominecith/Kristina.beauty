@@ -479,10 +479,11 @@ html.dark .cal-month-label, html.dark #cal-month-label, html.dark .card .font-se
 .price-dots { border-bottom: 1px dotted var(--gold) !important; opacity: .55 !important; margin: 0 .35rem .32rem !important; }
 .price-item > span:last-of-type { font-size: 1.3rem !important; font-variant-numeric: lining-nums tabular-nums; letter-spacing: .01em; color: var(--ink) !important; }
 
-/* Info-Button (öffnet „Enthält“) */
-.price-info { width: 1.15rem; height: 1.15rem; padding: 0; border-radius: 50%; border: 1px solid var(--gold-deep); background: transparent; color: var(--gold-deep); font: italic 600 .72rem/1 var(--font-display); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; transition: background-color .2s, color .2s; }
-.price-item:hover .price-info, .price-info:focus-visible { background: var(--gold-deep); color: var(--card); }
-html.dark .price-item:hover .price-info, html.dark .price-info:focus-visible { color: #14110d; }
+/* Info-Button (öffnet „Enthält“): kleiner runder Knopf, großer unsichtbarer Tipp-Bereich */
+.price-card .price-info { position: relative; width: 1.45rem; height: 1.45rem; min-width: 0 !important; min-height: 0 !important; padding: 0; margin-left: .15rem; border-radius: 50%; border: 0; background: var(--gold-soft); color: var(--gold-deep); font: italic 600 .95rem/1 var(--font-display); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; box-shadow: inset 0 0 0 1px rgba(138, 106, 63, .35); transition: background-color .2s, color .2s, box-shadow .2s; }
+.price-card .price-info::before { content: ""; position: absolute; inset: -.6rem; }   /* Tipp-Fläche ≈ 44 px */
+.price-item:hover .price-info, .price-info:focus-visible, .price-item:has(.price-tooltip.visible) .price-info { background: var(--gold-deep); color: #fff; box-shadow: none; }
+html.dark .price-item:hover .price-info, html.dark .price-info:focus-visible, html.dark .price-item:has(.price-tooltip.visible) .price-info { color: #14110d; }
 
 /* Tooltip „Enthält“ */
 .price-tooltip { background: var(--card) !important; border: 1px solid var(--line) !important; border-radius: var(--radius-sm) !important; box-shadow: 0 12px 32px rgba(31, 27, 23, .14) !important; max-width: min(300px, calc(100vw - 3.5rem)) !important; padding: 1rem 1.1rem !important; }
