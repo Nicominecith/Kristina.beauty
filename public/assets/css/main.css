@@ -318,10 +318,6 @@ body { background-color: #FAF9F6; color: #000000; -webkit-font-smoothing: antial
 .price-item > span:first-child { flex: 0 1 auto !important; min-width: 0; flex-wrap: wrap; line-height: 1.5; }
 .price-item > span:last-of-type { flex-shrink: 0; }
 .price-dots { min-width: 12px; margin-bottom: 7px; }
-.price-new { display: inline-block; background: #C5A880; color: #fff; font-size: 8px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; animation: newPulse 2.4s ease-in-out infinite; }
-.price-changed { background: #fff; color: #b9790c; border: 1px solid #e0a030; animation: none; }
-.price-old { font-size: .8rem; color: #aaa; font-weight: 400; text-decoration: line-through; margin-right: 2px; }
-@keyframes newPulse { 50% { box-shadow: 0 0 0 4px rgba(197,168,128,.2); } }
 .btn-beige {
             position: relative; overflow: hidden; background: #D4BC96; color: white;
             transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);

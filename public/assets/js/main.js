@@ -201,8 +201,8 @@ const fullPriceListData = [
         { name: "Hybrid Lashes", price: "80€" },
         { name: "Wet Look | Angel Set", price: "85€" },
         { name: "Volume Lashes", price: "85€" },
-        { name: "Mega Volume", price: "100€", oldPrice: "90€" },
-        { name: "Foxy Lashes", price: "100€", oldPrice: "90€" },
+        { name: "Mega Volume", price: "100€" },
+        { name: "Foxy Lashes", price: "100€" },
         { name: "Wispy (Aufpreis)", price: "+ 5€", details: ["Aufpreis auf jedes beliebige Set. Beispiel: Classic + Wispy = 80€"] }
     ]},
     { category: "Refill", items: [
@@ -214,7 +214,7 @@ const fullPriceListData = [
     { category: "Liftings", items: [
         { name: "Browlifting inkl. Farbe", price: "45€" },
         { name: "Lashlifting inkl. Farbe", price: "55€" },
-        { name: "Korean Lashlifting", price: "78€", isNew: true },
+        { name: "Korean Lashlifting", price: "78€" },
         { name: "Kombilifting", price: "90€" },
         { name: "Farbe", price: "6€" },
         { name: "Shape", price: "6€" },
@@ -231,7 +231,7 @@ const fullPriceListData = [
     { category: "Facials", items: [
         { name: "Microneedling 45min", price: "85€", details: ["Reinigung", "Enzympeeling", "Serum", "Maske", "Abschlusspflege"] },
         { name: "Microneedling Deluxe 70min", price: "95€", details: ["Reinigung – Dopple Cleansing", "Skin-Scrubber", "Enzym / Fruchtsäurepeeling", "Serum", "Maske", "Gesichts- und Kopfmassage", "Abschlusspflege", "inkl. Heimpflege"] },
-        { name: "Microneedling mit Lachs-DNA", price: "135€", isNew: true, details: ["Reinigung", "Enzympeeling", "Lachs-DNA-Serum", "Maske", "Abschlusspflege"] },
+        { name: "Microneedling mit Lachs-DNA", price: "135€", details: ["Reinigung", "Enzympeeling", "Lachs-DNA-Serum", "Maske", "Abschlusspflege"] },
         { name: "Aquafacial 60min", price: "90€", details: ["Reinigung", "Skin-Scrubber", "Peeling", "Serum", "Maske", "Abschlusspflege", "Gesichts- und Kopfmassage", "inkl. Heimpflege"] },
         { name: "BB Glow Augenringe", price: "36€" },
         { name: "BB Glow Gesicht", price: "80€" }
@@ -266,11 +266,10 @@ fullPriceListData.forEach(({ category, items }, ci) => {
                 <div class="price-item group relative${hasDetails ? ' cursor-pointer' : ''}" ${hasDetails ? `onclick="toggleTip('${tooltipId}')" onmouseenter="showTip('${tooltipId}')" onmouseleave="hideTip('${tooltipId}')"` : ''}>
                     <span class="font-medium text-[10px] uppercase tracking-wider text-gray-700 flex items-center gap-1.5 flex-shrink-0">
                         ${i.name}
-                        ${i.isNew ? `<span class="price-new">Neu</span>` : ''}${i.oldPrice ? `<span class="price-new price-changed">Neuer Preis</span>` : ''}
-                        ${hasDetails ? `<span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-brand-gold/15 text-brand-gold text-[9px] font-bold flex-shrink-0">i</span>` : ''}
+                        ${hasDetails ? `<button type="button" class="price-info" aria-label="Info">i</button>` : ''}
                     </span>
                     <div class="price-dots"></div>
-                    <span class="font-serif text-brand-gold font-bold text-lg whitespace-nowrap flex-shrink-0">${i.oldPrice ? `<s class="price-old">${i.oldPrice}</s> ` : ''}${i.price}</span>
+                    <span class="font-serif text-brand-gold font-bold text-lg whitespace-nowrap flex-shrink-0">${i.price}</span>
                     ${hasDetails ? `
                     <div id="${tooltipId}" class="price-tooltip hidden absolute left-0 top-full mt-2 z-50 bg-white border border-brand-gold/20 rounded-2xl shadow-xl p-4 min-w-[200px] max-w-[280px]" onclick="event.stopPropagation()">
                         <p class="text-[9px] font-bold tracking-[0.3em] uppercase text-brand-gold mb-3">Enthält</p>

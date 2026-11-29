@@ -178,7 +178,7 @@ html.dark #intro-logo-img { filter: invert(1); }
 .page-section.active .hero-btn-wrap { animation: none; }
 
 /* Dauerhafte Effekte abschalten */
-.cal-day.today, .price-new { animation: none !important; }
+.cal-day.today { animation: none !important; }
 .service-card:hover, .review-card:hover, .platform-card:hover, .social-btn:hover { transform: none; }
 .scroll-indicator { display: none; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
@@ -381,9 +381,6 @@ main [class*="tracking-[0.4em]"], main [class*="tracking-[0.5em]"], main [class*
 .price-item > span:last-of-type { font-family: var(--font-display); font-size: 1.25rem !important; font-weight: 600 !important; color: var(--ink) !important; }
 .price-card { padding: 1.75rem !important; }
 @media (min-width: 768px) { .price-card { padding: 2.25rem !important; } }
-.price-item .price-new { font-size: .62rem !important; text-transform: uppercase !important; letter-spacing: .1em !important; font-weight: 600 !important; color: #fff !important; padding: 2px 8px; }
-.price-item .price-changed { color: var(--gold-deep) !important; }
-.price-item .price-old { font-size: .9rem !important; color: #8f887c !important; font-family: var(--font-body) !important; font-weight: 400 !important; }
 .price-card > div:first-child { margin-bottom: 1.2rem !important; }
 .price-item i, .price-item .fa-info { font-size: .65rem; }
 
@@ -440,8 +437,6 @@ html.dark .info-row-text, html.dark .info-row-text a { color: var(--ink-soft); }
 html.dark .social-btn { background: var(--card); border-color: var(--line); }
 html.dark .social-btn-icon { background: #1b1b1b !important; color: var(--gold) !important; }
 html.dark .price-item span, html.dark .price-card h3 { color: var(--ink) !important; }
-html.dark .price-item .price-old { color: #77736b !important; }
-html.dark .price-item .price-new { background: var(--gold) !important; color: #14110d !important; }
 html.dark #kb-cookie { background: #0e0e0e !important; border-color: var(--line) !important; color: var(--ink); }
 html.dark .kb-btn.gold, html.dark .btn-beige { background: var(--gold); color: #14110d; border-color: var(--gold); }
 html.dark #validation-toast, html.dark #success-toast { background: #0e0e0e; border-color: var(--line); color: var(--ink); }
@@ -463,3 +458,39 @@ html.dark .view-btn { color: #9a958b; }
 html.dark .view-btn.active { background: #1b1813; color: var(--gold); box-shadow: none; }
 html.dark #cal-current-dt { background: #0b0b0b !important; border-color: var(--line) !important; color: var(--gold) !important; }
 html.dark .cal-month-label, html.dark #cal-month-label, html.dark .card .font-serif { color: var(--ink); }
+
+/* ==========================================================================
+   Preisliste 2026 – ruhige Karten, saubere Preisspalte, Info-Button
+   ========================================================================== */
+#full-price-list { align-items: start; gap: 1.25rem; }
+@media (min-width: 768px) { #full-price-list { gap: 1.75rem; } }
+.price-card { height: auto !important; background: var(--card) !important; border: 1px solid var(--line) !important; border-radius: var(--radius) !important; box-shadow: var(--shadow) !important; padding: 1.5rem 1.25rem 1.1rem !important; }
+@media (min-width: 768px) { .price-card { padding: 2rem 2rem 1.5rem !important; } }
+
+/* Kategorie-Überschrift mit feiner Linie */
+.price-card > div:first-child { margin-bottom: .6rem !important; }
+.price-card h3 { display: flex; align-items: center; gap: .9rem; font-size: 1.7rem !important; margin-bottom: 0 !important; }
+.price-card h3::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+/* Zeilen: gleichmäßiger Rhythmus, dezenter Hover */
+.price-item { margin: 0 -.6rem !important; padding: .62rem .6rem; border-radius: var(--radius-sm); gap: .35rem; transition: background-color .2s ease; }
+.price-item:hover { background: var(--gold-soft); }
+.price-item > span:first-child, .price-item span { font-size: .98rem !important; line-height: 1.35; }
+.price-dots { border-bottom: 1px dotted var(--gold) !important; opacity: .55 !important; margin: 0 .35rem .32rem !important; }
+.price-item > span:last-of-type { font-size: 1.3rem !important; font-variant-numeric: lining-nums tabular-nums; letter-spacing: .01em; color: var(--ink) !important; }
+
+/* Info-Button (öffnet „Enthält“) */
+.price-info { width: 1.15rem; height: 1.15rem; padding: 0; border-radius: 50%; border: 1px solid var(--gold-deep); background: transparent; color: var(--gold-deep); font: italic 600 .72rem/1 var(--font-display); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; transition: background-color .2s, color .2s; }
+.price-item:hover .price-info, .price-info:focus-visible { background: var(--gold-deep); color: var(--card); }
+html.dark .price-item:hover .price-info, html.dark .price-info:focus-visible { color: #14110d; }
+
+/* Tooltip „Enthält“ */
+.price-tooltip { background: var(--card) !important; border: 1px solid var(--line) !important; border-radius: var(--radius-sm) !important; box-shadow: 0 12px 32px rgba(31, 27, 23, .14) !important; max-width: min(300px, calc(100vw - 3.5rem)) !important; padding: 1rem 1.1rem !important; }
+html.dark .price-tooltip { box-shadow: 0 12px 32px rgba(0, 0, 0, .6) !important; }
+.price-tooltip > p { text-transform: none !important; letter-spacing: 0 !important; font-size: .82rem !important; font-weight: 600 !important; color: var(--gold-deep) !important; margin-bottom: .55rem !important; }
+.price-tooltip li { color: var(--ink-soft) !important; font-size: .86rem !important; font-weight: 400 !important; }
+.price-tooltip li span { background: var(--gold) !important; }
+
+/* Hinweis unter der Liste */
+#page-treatments .kb-page-head + div + p { font-size: .85rem; color: var(--ink-soft); }
+@media (prefers-reduced-motion: reduce) { .price-item, .price-info { transition: none; } }
