@@ -523,3 +523,24 @@ html.dark .kbs-gate p{color:#aaa}
 .kbs-guest span{flex-basis:calc(100% - 2rem)}
 .kbs-guest .kba-btn{width:100%}
 }
+
+/* ───── Anmelde-Screen: Bild oben, alles Wichtige unten (Daumen-Zone) ───── */
+.kbl{position:relative;max-width:460px;margin:0 auto;min-height:min(78svh,720px);border-radius:28px;overflow:hidden;background:#080808;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.kbl-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 14%}
+.kbl-shade{position:absolute;inset:0;background:radial-gradient(120% 60% at 50% 38%,rgba(197,168,128,.18),transparent 60%),linear-gradient(180deg,rgba(0,0,0,.10) 0%,rgba(0,0,0,.05) 28%,rgba(8,8,8,.84) 60%,#080808 80%)}
+.kbl-bot{position:relative;display:flex;flex-direction:column;gap:1.1rem;padding:1.6rem 1.25rem calc(1.2rem + env(safe-area-inset-bottom))}
+.kbl-brand{text-align:center;font:500 1.75rem/1 'Cormorant Garamond',serif;letter-spacing:.2em;text-transform:uppercase}
+.kbl-brand span{color:#C5A880}
+.kbl-btns{display:flex;flex-direction:column;gap:.75rem}
+.kbl-b{position:relative;display:flex;align-items:center;justify-content:center;gap:.7rem;width:100%;border:0;border-radius:16px;padding:1rem;font:600 .88rem 'Jost',sans-serif;cursor:pointer;transition:transform .15s,filter .2s}
+.kbl-b:hover{filter:brightness(1.06)}.kbl-b:active{transform:scale(.98)}
+.kbl-b i{font-size:1.1rem}
+.kbl-b.light{background:#fff;color:#111}
+.kbl-b.dark{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.kbl-badge{position:absolute;top:-9px;right:14px;background:#C5A880;color:#111;font:600 .58rem 'Jost',sans-serif;letter-spacing:.05em;padding:.2rem .55rem;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.kbl-msg{min-height:0;text-align:center;font:500 .78rem 'Jost',sans-serif;color:#ffb4ab}
+.kbl-msg:empty{display:none}
+.kbl-legal{display:flex;justify-content:center;gap:.6rem;font:400 .72rem 'Jost',sans-serif;color:rgba(255,255,255,.55)}
+.kbl-legal a{color:inherit;text-decoration:none}.kbl-legal a:hover{color:#fff;text-decoration:underline}
+.kbl-b:focus-visible,.kbl-legal a:focus-visible{outline:2px solid #C5A880;outline-offset:2px}
+@media (max-width:520px){.kbl{border-radius:22px;min-height:calc(100svh - 150px)}}

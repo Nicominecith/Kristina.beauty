@@ -6,7 +6,7 @@
     const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const tok = () => { try { return localStorage.getItem(TK) || ''; } catch (_) { return ''; } };
     const setTok = (t) => { try { t ? localStorage.setItem(TK, t) : localStorage.removeItem(TK); } catch (_) {} };
-    let unread = 0, profile = null, tab = 'login', view = 'main', pendingProfile = null, codeStep = null, cdTimer = null;   // codeStep: { kind, email, until }
+    let unread = 0, profile = null, tab = 'login', view = 'main', pendingProfile = null, codeStep = null, cdTimer = null, emailOpen = false, cfg = null;   // codeStep: { kind, email, until }
 
     async function call(action, data = {}) {
         try {
@@ -88,9 +88,57 @@
             const r = await call('verify', { kind: c.kind, email: c.email, code: inp.value });
             busy(b, false);
             if (!r.ok) return note('kba-note', r.message || 'Das hat leider nicht geklappt.');
-            clearInterval(cdTimer); codeStep = null; setTok(r.token); profile = r.profile; tab = 'login'; render(); prefillBooking();
+            clearInterval(cdTimer); codeStep = null; setTok(r.token); setLast('email'); profile = r.profile; emailOpen = false; tab = 'login'; render(); prefillBooking();
         };
         inp.focus();
+    }
+
+    // ───────────── Anmelde-Screen (Apple / Google / E-Mail, „Zuletzt genutzt“) ─────────────
+    const LAST = 'kb_last_login', GSI = 'https://accounts.google.com/gsi/client', APPLE_JS = 'https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/de_DE/appleid.auth.js';
+    const getLast = () => { try { return localStorage.getItem(LAST) || ''; } catch (_) { return ''; } };
+    const setLast = (m) => { try { localStorage.setItem(LAST, m); } catch (_) {} };
+    const scripts = {};
+    const loadScript = (src) => scripts[src] || (scripts[src] = new Promise((ok, no) => { const e = document.createElement('script'); e.src = src; e.async = true; e.onload = ok; e.onerror = () => { delete scripts[src]; no(); }; document.head.appendChild(e); }));
+    async function loadCfg() {   // welche Anbieter sind eingerichtet? (Skripte vorladen, damit das Popup beim Tippen nicht blockiert wird)
+        if (cfg) return;
+        const r = await call('social_config');
+        cfg = { google: r.google || '', apple: r.apple || '' };
+        if (cfg.google) loadScript(GSI).catch(() => {});
+        if (cfg.apple) loadScript(APPLE_JS).catch(() => {});
+        if (!profile && !codeStep && !emailOpen && tab === 'login' && (cfg.google || cfg.apple)) render();
+    }
+    async function finishSocial(provider, credential, name) {
+        const r = await call('social', { provider, credential, name });
+        if (!r.ok) return note('kbl-note', r.message || 'Die Anmeldung hat leider nicht geklappt.');
+        setTok(r.token); setLast(provider); profile = r.profile; emailOpen = false; tab = 'login'; render(); prefillBooking();
+    }
+    async function socialLogin(kind) {
+        note('kbl-note', '');
+        const fail = () => note('kbl-note', 'Die Anmeldung hat leider nicht geklappt. Bitte versuche es nochmal oder nutze die E-Mail.');
+        try {
+            if (kind === 'google') {
+                if (!(window.google && google.accounts && google.accounts.oauth2)) await loadScript(GSI);
+                google.accounts.oauth2.initTokenClient({ client_id: cfg.google, scope: 'openid email profile', error_callback: () => {},
+                    callback: (resp) => resp && resp.access_token ? finishSocial('google', resp.access_token) : fail() }).requestAccessToken({ prompt: 'select_account' });
+            } else {
+                if (!window.AppleID) await loadScript(APPLE_JS);
+                AppleID.auth.init({ clientId: cfg.apple, scope: 'name email', redirectURI: location.origin + '/', usePopup: true });
+                const r = await AppleID.auth.signIn(), n = r.user && r.user.name;
+                await finishSocial('apple', r.authorization.id_token, n ? [n.firstName, n.lastName].filter(Boolean).join(' ') : '');
+            }
+        } catch (e) { if (!(e && e.error === 'popup_closed_by_user')) fail(); }
+    }
+    function renderChooser(root) {
+        const last = getLast(), badge = (k) => last === k ? '<span class="kbl-badge">Zuletzt genutzt</span>' : '';
+        const btn = (k, cls, icon, label) => `<button type="button" class="kbl-b ${cls}" data-s="${k}"><i class="${icon}"></i><span>${label}</span>${badge(k)}</button>`;
+        root.innerHTML = `<div class="kbl"><img class="kbl-bg" src="/assets/img/bild.webp" alt="" decoding="async"><div class="kbl-shade"></div>
+            <div class="kbl-bot"><div class="kbl-brand">Kristina <span>Beauty</span></div>
+            <div class="kbl-btns">${cfg && cfg.apple ? btn('apple', 'light', 'fab fa-apple', 'Mit Apple fortfahren') : ''}${cfg && cfg.google ? btn('google', 'light', 'fab fa-google', 'Mit Google fortfahren') : ''}${btn('email', 'dark', 'far fa-envelope', 'Mit E-Mail fortfahren')}</div>
+            <div class="kbl-msg" id="kbl-note" role="alert"></div>
+            <div class="kbl-legal"><a href="#" data-p="datenschutz">Datenschutz</a><span>·</span><a href="#" data-p="legal">Impressum</a></div></div></div>`;
+        root.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { if (b.dataset.s === 'email') { emailOpen = true; render(); } else socialLogin(b.dataset.s); });
+        root.querySelectorAll('[data-p]').forEach(a => a.onclick = (e) => { e.preventDefault(); if (typeof navigateTo === 'function') navigateTo(a.dataset.p); });
+        loadCfg();
     }
 
     function renderAuth(root) {
@@ -102,6 +150,7 @@
     }
     function renderAuth0(root) {
         if (codeStep) return renderCode(root);
+        if (tab === 'login' && !emailOpen) return renderChooser(root);
         const reg = tab === 'register', forgot = tab === 'forgot', reset = tab === 'reset';
         root.innerHTML = `<h1>Mein Konto</h1><p class="kba-sub">${pendingProfile ? 'Melde dich an (oder registriere dich), um das geteilte Profil zu sehen.' : view === 'community' ? 'Melde dich an (oder registriere dich), um die Community zu nutzen.' : 'Termine verfolgen, Daten ändern und Kristina direkt schreiben.'}</p>
         <div class="kba-card kba-authcard">
@@ -117,6 +166,7 @@
         ${forgot ? `<button class="kba-link" data-t="login">← Zurück zur Anmeldung</button>` : ''}
         </div><p class="kba-sub" style="margin-top:1rem">Ein Konto ist freiwillig – du kannst weiterhin ohne Anmeldung buchen.</p>`;
         root.querySelectorAll('[data-t]').forEach(b => b.onclick = (e) => { e.preventDefault(); tab = b.dataset.t; render(); });
+        if (!forgot && !reset) { const bk = document.createElement('button'); bk.className = 'kba-link'; bk.textContent = '← Zurück'; bk.onclick = () => { emailOpen = false; tab = 'login'; render(); }; root.prepend(bk); }
         $('kba-form').onsubmit = async (e) => {
             e.preventDefault(); const btn = $('kba-go'); busy(btn, true); note('kba-note', '');
             const email = $('kba-email')?.value.trim(), pw = $('kba-pw')?.value || '';
@@ -129,7 +179,7 @@
             if (!r.ok) return note('kba-note', r.message || 'Das hat leider nicht geklappt.');
             if (forgot) return note('kba-note', r.message, true);
             if (reg || tab === 'login' && !r.token) { codeStep = { kind: reg ? 'register' : 'login', email, until: Date.now() + (r.wait || 30) * 1000 }; return render(); }
-            setTok(r.token); profile = r.profile; window.__kbResetToken = null; tab = 'login'; render(); prefillBooking();
+            setTok(r.token); setLast('email'); profile = r.profile; window.__kbResetToken = null; emailOpen = false; tab = 'login'; render(); prefillBooking();
         };
     }
 
@@ -151,13 +201,13 @@
             <div><label for="kba-pb">Geburtstag (optional)</label><input id="kba-pb" type="date" value="${esc(profile.birthday)}"></div>
             <div><label>E-Mail</label><input value="${esc(profile.email)}" disabled></div></div>
             <button class="kba-btn" id="kba-save">Speichern</button><div class="kba-msg" id="kba-snote"></div></div>
-        <div class="kba-card"><h2><i class="fas fa-lock"></i> Passwort ändern</h2>
-            <div class="kba-grid"><div><label for="kba-cp">Aktuelles Passwort</label><input id="kba-cp" type="password" autocomplete="current-password"></div>
+        <div class="kba-card"><h2><i class="fas fa-lock"></i> ${profile.hasPw ? 'Passwort ändern' : 'Passwort festlegen'}</h2>
+            <div class="kba-grid"><div${profile.hasPw ? '' : ' hidden'}><label for="kba-cp">Aktuelles Passwort</label><input id="kba-cp" type="password" autocomplete="current-password"></div>
             <div><label for="kba-np">Neues Passwort</label><input id="kba-np" type="password" autocomplete="new-password" placeholder="mindestens 8 Zeichen"></div></div>
             <button class="kba-btn ghost" id="kba-pwb">Passwort ändern</button><div class="kba-msg" id="kba-pnote"></div>
             <div style="margin-top:1.4rem;border-top:1px solid #eee6d8;padding-top:.6rem"><button class="kba-link" id="kba-del" style="color:#a2342a">Konto löschen</button></div></div>`;
         bindTabs(root);
-        $('kba-out').onclick = () => { setTok(''); profile = null; view = 'main'; render(); };
+        $('kba-out').onclick = () => { setTok(''); profile = null; view = 'main'; emailOpen = false; render(); };
         $('kba-edit').onclick = openEditor;
         $('kba-pick').onclick = () => $('kba-file').click();
         $('kba-file').onchange = (e) => { const f = e.target.files[0]; if (f) pickAvatar(f); e.target.value = ''; };
@@ -170,7 +220,7 @@
         };
         $('kba-pwb').onclick = async (e) => {
             busy(e.target, true); const r = await call('change_password', { current: $('kba-cp').value, password: $('kba-np').value }); busy(e.target, false);
-            if (r.ok) { setTok(r.token); $('kba-cp').value = $('kba-np').value = ''; }
+            if (r.ok) { setTok(r.token); profile.hasPw = true; $('kba-cp').value = $('kba-np').value = ''; }
             note('kba-pnote', r.ok ? 'Passwort geändert ✓' : r.message, r.ok);
         };
         $('kba-send').onclick = async (e) => {
@@ -184,7 +234,7 @@
             if (r.ok) { drawChat([]); note('kba-mnote', 'Chat beendet ✓ – du kannst jederzeit einen neuen starten.', true); } else note('kba-mnote', r.message);
         };
         $('kba-del').onclick = async () => {
-            const pw = prompt(tx('Konto endgültig löschen? Bitte gib zur Bestätigung dein Passwort ein:')); if (!pw) return;
+            const pw = profile.hasPw ? prompt(tx('Konto endgültig löschen? Bitte gib zur Bestätigung dein Passwort ein:')) : (confirm(tx('Konto endgültig löschen?')) ? '-' : ''); if (!pw) return;
             const r = await call('delete_account', { password: pw });
             if (r.ok) { setTok(''); profile = null; render(); } else alert(r.message || tx('Nicht möglich'));
         };
@@ -334,7 +384,7 @@
         render();
     }
     window.KBAccount = { render, refresh: () => profile && loadBookings(), tabsHtml, bindTabs, linksHtml, getProfile: () => profile,
-        go: (v) => { view = v; render(); }, login: (t) => { authOpen = true; tab = t === 'register' ? 'register' : 'login'; codeStep = null; render(); window.scrollTo({ top: 0 }); }, edit: () => profile && openEditor(), getView: () => view, expire: () => { setTok(''); profile = null; view = 'main'; codeStep = null; authOpen = false; render(); } };
+        go: (v) => { view = v; render(); }, login: (t) => { authOpen = true; tab = t === 'register' ? 'register' : 'login'; emailOpen = false; codeStep = null; render(); window.scrollTo({ top: 0 }); }, edit: () => profile && openEditor(), getView: () => view, expire: () => { setTok(''); profile = null; view = 'main'; codeStep = null; authOpen = false; render(); } };
     document.addEventListener('DOMContentLoaded', init);
     const hashView = () => /^#(community|comunety)$/i.test(location.hash) ? 'community' : (/^#account$/i.test(location.hash) ? 'main' : null);
     window.addEventListener('popstate', () => { const v = hashView(); if (v) view = v; });   // Zurück/Vor: Ansicht aus dem Link übernehmen (die Seite rendert danach selbst)

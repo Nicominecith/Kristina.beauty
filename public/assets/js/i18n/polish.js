@@ -124,4 +124,28 @@ KBi18n.add("ru", {
 "Kristina Beauty · Interner Bereich ·": "Kristina Beauty · Внутренний раздел ·",
 "Wähle einen freien Tag und eine Uhrzeit. Deine Anfrage geht direkt an mich.": "Выберите свободный день и время. Ваша заявка сразу попадёт ко мне."
 });
+KBi18n.add("en", {
+"Mit Apple fortfahren": "Continue with Apple",
+"Mit Google fortfahren": "Continue with Google",
+"Mit E-Mail fortfahren": "Continue with email",
+"Zuletzt genutzt": "Last used",
+"Die Anmeldung hat leider nicht geklappt. Bitte versuche es nochmal oder nutze die E-Mail.": "Sign-in didn't work. Please try again or use email.",
+"Passwort festlegen": "Set password",
+"Konto endgültig löschen?": "Delete account permanently?"
+});
+KBi18n.add("ru", {
+"Mit Apple fortfahren": "Продолжить с Apple",
+"Mit Google fortfahren": "Продолжить с Google",
+"Mit E-Mail fortfahren": "Продолжить по e-mail",
+"Zuletzt genutzt": "Последний вход",
+"Die Anmeldung hat leider nicht geklappt. Bitte versuche es nochmal oder nutze die E-Mail.": "Войти не удалось. Попробуйте ещё раз или используйте e-mail.",
+"Passwort festlegen": "Задать пароль",
+"Konto endgültig löschen?": "Удалить аккаунт навсегда?"
+});
+KBi18n.add("en", {
+"Ein Konto ist freiwillig. Bei der Registrierung speichern wir Name, E-Mail-Adresse und dein Passwort (nur verschlüsselt als Hash, nie im Klartext). Optional kannst du Telefonnummer, Geburtstag, Profilbild, Bio und Social-Media-Links angeben. Zur Bestätigung deiner E-Mail-Adresse und bei der Anmeldung senden wir dir einen 6-stelligen Code, der 5 Minuten gültig ist. Optional kannst du dich auch mit Google oder Apple anmelden; dabei erhalten wir von dem Anbieter nur deine bestätigte E-Mail-Adresse und deinen Namen, und beim Anzeigen der Anmeldeseite werden Skripte von Google bzw. Apple geladen (dabei kann deine IP-Adresse übertragen werden). Angemeldet gebuchte Termine werden deinem Konto zugeordnet und mit Status (angefragt, angenommen, abgelehnt) angezeigt.": "An account is optional. When you register we store your name, e-mail address and password (only encrypted as a hash, never in plain text). Optionally you can add phone number, birthday, profile picture, bio and social media links. To confirm your e-mail address and when signing in we send you a 6-digit code that is valid for 5 minutes. Optionally you can also sign in with Google or Apple; we then receive only your verified e-mail address and your name from the provider, and scripts from Google or Apple are loaded when the sign-in page is shown (your IP address may be transmitted). Appointments booked while signed in are linked to your account and shown with their status (requested, accepted, declined)."
+});
+KBi18n.add("ru", {
+"Ein Konto ist freiwillig. Bei der Registrierung speichern wir Name, E-Mail-Adresse und dein Passwort (nur verschlüsselt als Hash, nie im Klartext). Optional kannst du Telefonnummer, Geburtstag, Profilbild, Bio und Social-Media-Links angeben. Zur Bestätigung deiner E-Mail-Adresse und bei der Anmeldung senden wir dir einen 6-stelligen Code, der 5 Minuten gültig ist. Optional kannst du dich auch mit Google oder Apple anmelden; dabei erhalten wir von dem Anbieter nur deine bestätigte E-Mail-Adresse und deinen Namen, und beim Anzeigen der Anmeldeseite werden Skripte von Google bzw. Apple geladen (dabei kann deine IP-Adresse übertragen werden). Angemeldet gebuchte Termine werden deinem Konto zugeordnet und mit Status (angefragt, angenommen, abgelehnt) angezeigt.": "Аккаунт добровольный. При регистрации мы сохраняем имя, e-mail и пароль (только в зашифрованном виде – хеш, никогда открытым текстом). По желанию вы можете указать телефон, день рождения, фото профиля, биографию и ссылки на соцсети. Для подтверждения e-mail и при входе мы отправляем 6-значный код, действительный 5 минут. По желанию вы можете войти через Google или Apple; тогда мы получаем от провайдера только ваш подтверждённый e-mail и имя, а при показе страницы входа загружаются скрипты Google или Apple (при этом может передаваться ваш IP-адрес). Записи, сделанные во время входа, привязываются к аккаунту и отображаются со статусом (запрошено, принято, отклонено)."
+});
 })();
