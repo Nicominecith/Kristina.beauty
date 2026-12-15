@@ -1,5 +1,5 @@
 // Service Worker: App-Shell offline, API/Funktionen immer live.
-const CACHE = 'kb-v36';
+const CACHE = 'kb-v37';
 const SHELL = [
   '/', '/index.html', '/manifest.webmanifest',
   '/assets/css/tailwind.css', '/assets/css/extras.css', '/assets/css/account.css', '/assets/css/main.css', '/assets/css/responsive.css', '/assets/css/design.css',

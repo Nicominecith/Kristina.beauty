@@ -74,7 +74,7 @@
             if (left <= 0) clearInterval(cdTimer);
         };
         tick(); cdTimer = setInterval(() => { if (!document.body.contains(rs)) return clearInterval(cdTimer); tick(); }, 1000);
-        inp.oninput = () => { inp.value = inp.value.replace(/\D/g, '').slice(0, 6); };
+        inp.oninput = () => { inp.value = inp.value.replace(/\D/g, '').slice(0, 6); if (inp.value.length === 6 && $('kba-cform').requestSubmit) $('kba-cform').requestSubmit(); };
         $('kba-cback').onclick = () => { clearInterval(cdTimer); codeStep = null; render(); };
         rs.onclick = async () => {
             rs.disabled = true; note('kba-note', '');
@@ -84,10 +84,10 @@
             c.until = Date.now() + (r.wait || 30) * 1000; tick(); note('kba-note', 'Neuer Code gesendet ✓', true);
         };
         $('kba-cform').onsubmit = async (e) => {
-            e.preventDefault(); const b = $('kba-cgo'); busy(b, true); note('kba-note', '');
+            e.preventDefault(); const b = $('kba-cgo'); if (b.disabled) return; if (inp.value.length < 6) return note('kba-note', 'Bitte gib den 6-stelligen Code ein.'); busy(b, true); note('kba-note', '');
             const r = await call('verify', { kind: c.kind, email: c.email, code: inp.value });
             busy(b, false);
-            if (!r.ok) return note('kba-note', r.message || 'Das hat leider nicht geklappt.');
+            if (!r.ok) { inp.select(); return note('kba-note', r.message || 'Das hat leider nicht geklappt.'); }
             clearInterval(cdTimer); codeStep = null; setTok(r.token); setLast('email'); profile = r.profile; emailOpen = false; tab = 'login'; render(); prefillBooking();
         };
         inp.focus();
@@ -148,19 +148,53 @@
         <div class="kba-card kba-authcard">
         ${forgot || reset ? '' : `<div class="kba-tabs"><button class="${reg ? '' : 'on'}" data-t="login">Anmelden</button><button class="${reg ? 'on' : ''}" data-t="register">Registrieren</button></div>`}
         <form id="kba-form" novalidate>
-            ${reg ? `<label for="kba-name">Name</label><input id="kba-name" autocomplete="name" placeholder="Vor- und Nachname">` : ''}
-            ${reset ? '' : `<label for="kba-email">E-Mail</label><input id="kba-email" type="email" autocomplete="email" placeholder="deine@mail.de">`}
-            ${forgot ? '' : `<label for="kba-pw">${reset ? 'Neues Passwort' : 'Passwort'}</label><input id="kba-pw" type="password" autocomplete="${reg || reset ? 'new-password' : 'current-password'}" placeholder="${reg || reset ? 'mindestens 8 Zeichen' : 'Passwort'}">`}
+            ${reg ? `<label for="kba-name">Name</label><input id="kba-name" autocomplete="name" autocapitalize="words" placeholder="Vor- und Nachname"><div class="kba-fe" id="fe-name"></div>` : ''}
+            ${reset ? '' : `<label for="kba-email">E-Mail</label><input id="kba-email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="deine@mail.de"><div class="kba-fe" id="fe-email"></div>`}
+            ${forgot ? '' : `<label for="kba-pw">${reset ? 'Neues Passwort' : 'Passwort'}</label><div class="kba-pwrap"><input id="kba-pw" type="password" autocomplete="${reg || reset ? 'new-password' : 'current-password'}" placeholder="${reg || reset ? 'mindestens 8 Zeichen' : 'Passwort'}"><button type="button" class="kba-eye" id="kba-eye" title="Passwort anzeigen" aria-label="Passwort anzeigen"><i class="far fa-eye"></i></button></div>${reg || reset ? '<div class="kba-meter" id="kba-meter"><span></span><span></span><span></span><span></span></div>' : ''}<div class="kba-fe" id="fe-pw"></div>`}
             <button class="kba-btn" id="kba-go" style="width:100%">${reg ? 'Konto erstellen' : forgot ? 'Link anfordern' : reset ? 'Passwort speichern' : 'Anmelden'}</button>
             <div class="kba-msg" id="kba-note"></div>
+            ${reg ? '<button type="button" class="kba-link kba-priv" data-p="datenschutz">Wie wir deine Daten verwenden</button>' : ''}
         </form>
         ${tab === 'login' ? `<button class="kba-link" data-t="forgot">Passwort vergessen?</button>` : ''}
         ${forgot ? `<button class="kba-link" data-t="login">← Zurück zur Anmeldung</button>` : ''}
         </div><p class="kba-sub" style="margin-top:1rem">Ein Konto ist freiwillig – du kannst weiterhin ohne Anmeldung buchen.</p>`;
         root.querySelectorAll('[data-t]').forEach(b => b.onclick = (e) => { e.preventDefault(); tab = b.dataset.t; render(); });
         if (!forgot && !reset) { const bk = document.createElement('button'); bk.className = 'kba-link'; bk.textContent = '← Zurück'; bk.onclick = () => { emailOpen = false; tab = 'login'; render(); }; root.prepend(bk); }
+        // ── Komfort & Live-Prüfung ──
+        const EMAIL_OK = /^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/, INP = { name: 'kba-name', email: 'kba-email', pw: 'kba-pw' };
+        const FIX = { 'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gmail.con': 'gmail.com', 'gamil.com': 'gmail.com', 'gnail.com': 'gmail.com', 'googlemail.con': 'googlemail.com', 'hotmial.com': 'hotmail.com', 'hotmal.com': 'hotmail.com', 'hotmail.con': 'hotmail.com', 'outlok.com': 'outlook.com', 'outlook.con': 'outlook.com', 'yahooo.com': 'yahoo.com', 'yaho.com': 'yahoo.com', 'yahoo.con': 'yahoo.com', 'icloud.con': 'icloud.com', 'iclod.com': 'icloud.com', 'web.con': 'web.de', 'wed.de': 'web.de', 'web.dee': 'web.de', 'gmx.con': 'gmx.de', 'gmx.dee': 'gmx.de', 't-online.con': 't-online.de' };
+        const fe = (k, msg, cls) => { const e = $('fe-' + k), i = $(INP[k]); if (e) { e.textContent = msg || ''; e.className = 'kba-fe' + (cls ? ' ' + cls : ''); } if (i) i.setAttribute('aria-invalid', msg && cls === 'err' ? 'true' : 'false'); };
+        const rules = {
+            name: () => $('kba-name').value.trim().length < 2 ? 'Bitte deinen Namen eingeben.' : '',
+            email: () => EMAIL_OK.test($('kba-email').value.trim()) ? '' : 'Bitte eine gültige E-Mail-Adresse eingeben.',
+            pw: () => !$('kba-pw').value ? 'Bitte gib dein Passwort ein.' : (reg || reset) && $('kba-pw').value.length < 8 ? 'Das Passwort braucht mindestens 8 Zeichen.' : ''
+        };
+        const fields = () => ['name', 'email', 'pw'].filter(k => $(INP[k]));
+        fields().forEach(k => {
+            $(INP[k]).addEventListener('blur', () => { const v = $(INP[k]).value; if (k === 'email' && $('fe-email').querySelector('.kba-sug') && !rules.email()) return; if (v && (k !== 'pw' || !(reg || reset) || v.length < 8)) fe(k, rules[k](), 'err'); });
+            $(INP[k]).addEventListener('input', () => { if ($(INP[k]).getAttribute('aria-invalid') === 'true') fe(k, ''); });
+        });
+        if ($('kba-email')) $('kba-email').addEventListener('input', () => {   // Tippfehler wie „gmial.com“ erkennen
+            const v = $('kba-email').value.trim(), at = v.lastIndexOf('@'), fix = at > 0 && FIX[v.slice(at + 1).toLowerCase()], box = $('fe-email');
+            if (!fix) { if (!box.querySelector('.kba-sug')) return; return fe('email', ''); }
+            const sug = v.slice(0, at + 1) + fix; box.className = 'kba-fe'; box.innerHTML = '<span>Meintest du</span> <button type="button" class="kba-sug">' + esc(sug) + '</button>';
+            box.querySelector('.kba-sug').onclick = () => { $('kba-email').value = sug; fe('email', ''); $('kba-email').focus(); };
+        });
+        if ($('kba-eye')) $('kba-eye').onclick = () => { const p = $('kba-pw'), show = p.type === 'password'; p.type = show ? 'text' : 'password'; $('kba-eye').innerHTML = '<i class="far fa-eye' + (show ? '-slash' : '') + '"></i>'; $('kba-eye').title = show ? 'Passwort verbergen' : 'Passwort anzeigen'; $('kba-eye').setAttribute('aria-label', $('kba-eye').title); };
+        if ($('kba-meter')) $('kba-pw').addEventListener('input', () => {
+            const v = $('kba-pw').value, cls = (/[a-z]/.test(v) ? 1 : 0) + (/[A-Z]/.test(v) ? 1 : 0) + (/\d/.test(v) ? 1 : 0) + (/[^A-Za-z0-9]/.test(v) ? 1 : 0);
+            const sc = v.length < 8 ? 0 : 1 + (v.length >= 12 ? 1 : 0) + (cls >= 3 ? 1 : 0) + (v.length >= 16 ? 1 : 0);
+            $('kba-meter').dataset.s = v ? sc : '';
+            fe('pw', v ? ['Zu kurz', 'Schwach', 'Mittel', 'Stark', 'Sehr stark'][sc] : '', sc >= 3 ? 'ok' : sc >= 1 ? 'warn' : 'err');
+        });
+        if (window.__kbPrefill && $('kba-email')) { $('kba-email').value = window.__kbPrefill; window.__kbPrefill = ''; }
+        root.querySelectorAll('[data-p]').forEach(a => a.onclick = (e) => { e.preventDefault(); if (typeof navigateTo === 'function') navigateTo(a.dataset.p); });
         $('kba-form').onsubmit = async (e) => {
-            e.preventDefault(); const btn = $('kba-go'); busy(btn, true); note('kba-note', '');
+            e.preventDefault(); note('kba-note', '');
+            const bad = fields().filter(k => rules[k]());
+            fields().forEach(k => fe(k, rules[k](), 'err'));
+            if (bad.length) return $(INP[bad[0]]).focus();
+            const btn = $('kba-go'); busy(btn, true);
             const email = $('kba-email')?.value.trim(), pw = $('kba-pw')?.value || '';
             let r;
             if (reg) r = await call('register', { name: $('kba-name').value.trim(), email, password: pw });
@@ -168,7 +202,11 @@
             else if (reset) r = await call('reset', { token: window.__kbResetToken, password: pw });
             else r = await call('login', { email, password: pw });
             busy(btn, false);
-            if (!r.ok) return note('kba-note', r.message || 'Das hat leider nicht geklappt.');
+            if (!r.ok) {
+                note('kba-note', r.message || 'Das hat leider nicht geklappt.');
+                if (reg && /schon ein Konto/.test(r.message || '')) { const b = document.createElement('button'); b.type = 'button'; b.className = 'kba-btn ghost'; b.style.cssText = 'width:100%;margin-top:.6rem'; b.textContent = 'Zur Anmeldung'; b.onclick = () => { window.__kbPrefill = email; tab = 'login'; render(); }; $('kba-note').after(b); }
+                return;
+            }
             if (forgot) return note('kba-note', r.message, true);
             if (reg || tab === 'login' && !r.token) { codeStep = { kind: reg ? 'register' : 'login', email, until: Date.now() + (r.wait || 30) * 1000 }; return render(); }
             setTok(r.token); setLast('email'); profile = r.profile; window.__kbResetToken = null; emailOpen = false; tab = 'login'; render(); prefillBooking();

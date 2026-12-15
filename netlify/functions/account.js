@@ -5,6 +5,9 @@ import { init, withStore, json, parseBody, store, isAdmin, passwordOk, hashPw, p
     rateLimit, clientIp, newToken, sendMail, sendCodeMail, trFor, langOf, btn, escHtml, siteUrl, staffToken, staffConfig, berlinNow,
     isForbidden, FORBIDDEN_MSG, purgeSocial, ownerEmail } from '../lib/shared.js';
 
+const WEAK_PW = new Set(['12345678', '123456789', '1234567890', '87654321', 'password', 'password1', 'passwort', 'passwort1', 'passwort123', 'qwertzui', 'qwertz123', 'qwerty123', 'qwertyui', 'asdfghjk', 'abcd1234', 'abc12345', 'iloveyou', 'hallo123', 'test1234', 'willkommen']);
+const WEAK_MSG = 'Dieses Passwort ist zu einfach. Bitte wähle ein anderes.';
+const weakPw = (pw, email = '') => WEAK_PW.has(pw.toLowerCase()) || /^(.)\1+$/.test(pw) || (!!email && pw.toLowerCase() === email.toLowerCase());
 const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/;
 const AVATAR_RE = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
 const AVATAR_MAX = 140000;
@@ -106,6 +109,7 @@ async function run(event, s) {
             if (name.length < 2) return bad('Bitte deinen Namen eingeben.');
             if (isForbidden(name)) return bad(FORBIDDEN_MSG);
             if (pw.length < 8 || pw.length > 100) return bad('Das Passwort braucht mindestens 8 Zeichen.');
+            if (weakPw(pw, email)) return bad(WEAK_MSG);
             if (await s.get('u/' + id, { type: 'json' }).catch(() => null)) return bad('Mit dieser E-Mail gibt es schon ein Konto. Bitte melde dich an.', 409);
             if (prev && prev.resendAt > Date.now()) {
                 const wait = Math.ceil((prev.resendAt - Date.now()) / 1000);
@@ -196,6 +200,7 @@ async function run(event, s) {
         if (!r || r.exp < Date.now()) return bad('Der Link ist abgelaufen. Bitte fordere einen neuen an.', 410);
         const pw = String(body.password || '');
         if (pw.length < 8 || pw.length > 100) return bad('Das Passwort braucht mindestens 8 Zeichen.');
+        if (weakPw(pw)) return bad(WEAK_MSG);
         const a = await s.get('u/' + r.id, { type: 'json' }).catch(() => null);
         if (!a) return bad('Konto nicht gefunden.', 404);
         Object.assign(a, hashPw(pw)); a.v = (a.v || 1) + 1;
@@ -250,6 +255,7 @@ async function run(event, s) {
         if (a.hash && !pwMatches(body.current, a)) return bad('Das aktuelle Passwort stimmt nicht.', 401);
         const pw = String(body.password || '');
         if (pw.length < 8 || pw.length > 100) return bad('Das neue Passwort braucht mindestens 8 Zeichen.');
+        if (weakPw(pw, a.email)) return bad(WEAK_MSG);
         Object.assign(a, hashPw(pw)); a.v = (a.v || 1) + 1;
         await save(s, a);
         return json({ success: true, token: await session(a) });

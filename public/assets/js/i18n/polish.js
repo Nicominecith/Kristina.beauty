@@ -146,4 +146,34 @@ KBi18n.add("en", {
 KBi18n.add("ru", {
 "Ein Konto ist freiwillig. Bei der Registrierung speichern wir Name, E-Mail-Adresse und dein Passwort (nur verschlüsselt als Hash, nie im Klartext). Optional kannst du Telefonnummer, Geburtstag, Profilbild, Bio und Social-Media-Links angeben. Zur Bestätigung deiner E-Mail-Adresse und bei der Anmeldung senden wir dir einen 6-stelligen Code, der 5 Minuten gültig ist. Optional kannst du dich auch mit Google anmelden; dabei erhalten wir von Google nur deine bestätigte E-Mail-Adresse und deinen Namen, und beim Anzeigen der Anmeldeseite werden Skripte von Google geladen (dabei kann deine IP-Adresse übertragen werden). Angemeldet gebuchte Termine werden deinem Konto zugeordnet und mit Status (angefragt, angenommen, abgelehnt) angezeigt.": "Аккаунт добровольный. При регистрации мы сохраняем имя, e-mail и пароль (только в зашифрованном виде – хеш, никогда открытым текстом). По желанию вы можете указать телефон, день рождения, фото профиля, биографию и ссылки на соцсети. Для подтверждения e-mail и при входе мы отправляем 6-значный код, действительный 5 минут. По желанию вы можете войти через Google; тогда мы получаем от Google только ваш подтверждённый e-mail и имя, а при показе страницы входа загружаются скрипты Google (при этом может передаваться ваш IP-адрес). Записи, сделанные во время входа, привязываются к аккаунту и отображаются со статусом (запрошено, принято, отклонено)."
 });
+KBi18n.add("en", {
+"Zu kurz": "Too short",
+"Schwach": "Weak",
+"Mittel": "Fair",
+"Stark": "Strong",
+"Sehr stark": "Very strong",
+"Meintest du": "Did you mean",
+"Wie wir deine Daten verwenden": "How we use your data",
+"Zur Anmeldung": "Go to sign in",
+"Bitte gib dein Passwort ein.": "Please enter your password.",
+"Bitte gib den 6-stelligen Code ein.": "Please enter the 6-digit code.",
+"Dieses Passwort ist zu einfach. Bitte wähle ein anderes.": "That password is too easy to guess. Please choose another one.",
+"Passwort anzeigen": "Show password",
+"Passwort verbergen": "Hide password"
+});
+KBi18n.add("ru", {
+"Zu kurz": "Слишком короткий",
+"Schwach": "Слабый",
+"Mittel": "Средний",
+"Stark": "Надёжный",
+"Sehr stark": "Очень надёжный",
+"Meintest du": "Вы имели в виду",
+"Wie wir deine Daten verwenden": "Как мы используем ваши данные",
+"Zur Anmeldung": "Перейти ко входу",
+"Bitte gib dein Passwort ein.": "Введите пароль.",
+"Bitte gib den 6-stelligen Code ein.": "Введите 6-значный код.",
+"Dieses Passwort ist zu einfach. Bitte wähle ein anderes.": "Этот пароль слишком простой. Выберите другой.",
+"Passwort anzeigen": "Показать пароль",
+"Passwort verbergen": "Скрыть пароль"
+});
 })();
