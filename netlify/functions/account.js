@@ -1,6 +1,6 @@
 // Kunden-Konten: Registrieren, Anmelden, Profil, eigene Termine, Nachrichten an Kristina.
 // Mitarbeiter-Aktionen (admin_*, staff_update) laufen über denselben Endpunkt (nur mit Portal-Token).
-import { createHash, randomInt, createPublicKey, createVerify } from 'node:crypto';
+import { createHash, randomInt } from 'node:crypto';
 import { init, withStore, json, parseBody, store, isAdmin, passwordOk, hashPw, pwMatches, signToken, readToken,
     rateLimit, clientIp, newToken, sendMail, sendCodeMail, trFor, langOf, btn, escHtml, siteUrl, staffToken, staffConfig, berlinNow,
     isForbidden, FORBIDDEN_MSG, purgeSocial, ownerEmail } from '../lib/shared.js';
@@ -52,8 +52,7 @@ const bad = (msg, code = 400) => json({ success: false, message: msg }, code);
 const me = (a) => ({ email: a.email, name: a.name, phone: a.phone || '', birthday: a.birthday || '', avatar: a.avatar || '', avatarLocked: !!a.avatarLocked, bio: a.bio || '', links: a.links || {}, bioLocked: !!a.bioLocked, createdAt: a.createdAt, hasPw: !!a.hash });
 const adminView = (a) => ({ id: a.id, email: a.email, name: a.name, phone: a.phone || '', birthday: a.birthday || '', avatar: a.avatar || '', avatarLocked: !!a.avatarLocked, bio: a.bio || '', links: a.links || {}, bioLocked: !!a.bioLocked, banned: !!a.banned, createdAt: a.createdAt, lastLogin: a.lastLogin || '', resetAt: a.resetAt || '' });
 
-// ───────────── Anmeldung mit Google / Apple (aktiv, sobald GOOGLE_CLIENT_ID bzw. APPLE_CLIENT_ID in Netlify gesetzt ist) ─────────────
-const b64j = (x) => JSON.parse(Buffer.from(x, 'base64url').toString('utf8'));
+// ───────────── Anmeldung mit Google (aktiv, sobald GOOGLE_CLIENT_ID in Netlify gesetzt ist) ─────────────
 async function verifyGoogle(accessToken) {
     const cid = process.env.GOOGLE_CLIENT_ID;
     if (!cid || !accessToken || String(accessToken).length > 4096) return null;
@@ -64,23 +63,6 @@ async function verifyGoogle(accessToken) {
     let name = '';
     try { const u = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', { headers: { Authorization: 'Bearer ' + accessToken } }); name = (await u.json()).name || ''; } catch { /* Name ist optional */ }
     return { email: j.email, name };
-}
-let appleKeys = null, appleKeysAt = 0;
-async function verifyApple(idToken) {
-    const cid = process.env.APPLE_CLIENT_ID;
-    const parts = String(idToken || '').split('.');
-    if (!cid || parts.length !== 3 || idToken.length > 4096) return null;
-    const head = b64j(parts[0]), pl = b64j(parts[1]);
-    if (head.alg !== 'RS256') return null;
-    if (!appleKeys || Date.now() - appleKeysAt > 3600000) {
-        appleKeys = (await (await fetch('https://appleid.apple.com/auth/keys')).json()).keys || []; appleKeysAt = Date.now();
-    }
-    const jwk = appleKeys.find((k) => k.kid === head.kid);
-    if (!jwk) return null;
-    const ok = createVerify('RSA-SHA256').update(parts[0] + '.' + parts[1]).verify(createPublicKey({ key: jwk, format: 'jwk' }), Buffer.from(parts[2], 'base64url'));
-    if (!ok || pl.iss !== 'https://appleid.apple.com' || pl.aud !== cid || !pl.exp || pl.exp * 1000 < Date.now()) return null;
-    if (!pl.email || String(pl.email_verified) !== 'true') return null;
-    return { email: pl.email, name: '' };
 }
 
 export const handler = async (event) => {
@@ -172,13 +154,13 @@ async function run(event, s) {
         return json({ success: true, token: await session(a), profile: me(a) });
     }
 
-    // ── Anmeldung mit Google / Apple ──
-    if (act === 'social_config') return json({ success: true, google: process.env.GOOGLE_CLIENT_ID || '', apple: process.env.APPLE_CLIENT_ID || '' });
+    // ── Anmeldung mit Google ──
+    if (act === 'social_config') return json({ success: true, google: process.env.GOOGLE_CLIENT_ID || '' });
     if (act === 'social') {
         if (!(await rateLimit('social_' + ip, 20, 600))) return bad('Zu viele Versuche. Bitte warte ein paar Minuten.', 429);
-        const prov = body.provider === 'apple' ? 'apple' : body.provider === 'google' ? 'google' : '';
+        const prov = body.provider === 'google' ? 'google' : '';
         let info = null;
-        try { info = prov === 'google' ? await verifyGoogle(body.credential) : prov === 'apple' ? await verifyApple(body.credential) : null; } catch { info = null; }
+        try { info = prov === 'google' ? await verifyGoogle(body.credential) : null; } catch { info = null; }
         if (!info || !EMAIL_RE.test(String(info.email))) return bad('Die Anmeldung hat leider nicht geklappt. Bitte versuche es nochmal oder nutze die E-Mail.', 401);
         const email = String(info.email).trim().toLowerCase().slice(0, 160), id = idOf(email);
         let a = await s.get('u/' + id, { type: 'json' }).catch(() => null);
@@ -186,7 +168,7 @@ async function run(event, s) {
             if (a.banned) return bad('Dieses Konto ist gesperrt. Bitte melde dich direkt im Studio.', 403);
             a.lastLogin = new Date().toISOString();
         } else {
-            let name = text(info.name || body.name, 80);
+            let name = text(info.name, 80);
             if (name.length < 2 || isForbidden(name)) name = text(email.split('@')[0], 80);
             a = { id, email, name, phone: '', birthday: '', avatar: '', bio: '', links: {}, v: 1, createdAt: new Date().toISOString(), lastLogin: new Date().toISOString(), via: prov };
         }

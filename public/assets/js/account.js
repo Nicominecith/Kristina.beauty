@@ -93,8 +93,8 @@
         inp.focus();
     }
 
-    // ───────────── Anmelde-Screen (Apple / Google / E-Mail, „Zuletzt genutzt“) ─────────────
-    const LAST = 'kb_last_login', GSI = 'https://accounts.google.com/gsi/client', APPLE_JS = 'https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/de_DE/appleid.auth.js';
+    // ───────────── Anmelde-Screen (Google / E-Mail, „Zuletzt genutzt“) ─────────────
+    const LAST = 'kb_last_login', GSI = 'https://accounts.google.com/gsi/client';
     const getLast = () => { try { return localStorage.getItem(LAST) || ''; } catch (_) { return ''; } };
     const setLast = (m) => { try { localStorage.setItem(LAST, m); } catch (_) {} };
     const scripts = {};
@@ -102,41 +102,33 @@
     async function loadCfg() {   // welche Anbieter sind eingerichtet? (Skripte vorladen, damit das Popup beim Tippen nicht blockiert wird)
         if (cfg) return;
         const r = await call('social_config');
-        cfg = { google: r.google || '', apple: r.apple || '' };
+        cfg = { google: r.google || '' };
         if (cfg.google) loadScript(GSI).catch(() => {});
-        if (cfg.apple) loadScript(APPLE_JS).catch(() => {});
-        if (!profile && !codeStep && !emailOpen && tab === 'login' && (cfg.google || cfg.apple)) render();
+        if (!profile && !codeStep && !emailOpen && tab === 'login' && cfg.google) render();
     }
-    async function finishSocial(provider, credential, name) {
-        const r = await call('social', { provider, credential, name });
+    async function finishSocial(provider, credential) {
+        const r = await call('social', { provider, credential });
         if (!r.ok) return note('kbl-note', r.message || 'Die Anmeldung hat leider nicht geklappt.');
         setTok(r.token); setLast(provider); profile = r.profile; emailOpen = false; tab = 'login'; render(); prefillBooking();
     }
-    async function socialLogin(kind) {
+    async function socialLogin() {
         note('kbl-note', '');
         const fail = () => note('kbl-note', 'Die Anmeldung hat leider nicht geklappt. Bitte versuche es nochmal oder nutze die E-Mail.');
         try {
-            if (kind === 'google') {
-                if (!(window.google && google.accounts && google.accounts.oauth2)) await loadScript(GSI);
-                google.accounts.oauth2.initTokenClient({ client_id: cfg.google, scope: 'openid email profile', error_callback: () => {},
-                    callback: (resp) => resp && resp.access_token ? finishSocial('google', resp.access_token) : fail() }).requestAccessToken({ prompt: 'select_account' });
-            } else {
-                if (!window.AppleID) await loadScript(APPLE_JS);
-                AppleID.auth.init({ clientId: cfg.apple, scope: 'name email', redirectURI: location.origin + '/', usePopup: true });
-                const r = await AppleID.auth.signIn(), n = r.user && r.user.name;
-                await finishSocial('apple', r.authorization.id_token, n ? [n.firstName, n.lastName].filter(Boolean).join(' ') : '');
-            }
-        } catch (e) { if (!(e && e.error === 'popup_closed_by_user')) fail(); }
+            if (!(window.google && google.accounts && google.accounts.oauth2)) await loadScript(GSI);
+            google.accounts.oauth2.initTokenClient({ client_id: cfg.google, scope: 'openid email profile', error_callback: () => {},
+                callback: (resp) => resp && resp.access_token ? finishSocial('google', resp.access_token) : fail() }).requestAccessToken({ prompt: 'select_account' });
+        } catch (e) { fail(); }
     }
     function renderChooser(root) {
         const last = getLast(), badge = (k) => last === k ? '<span class="kbl-badge">Zuletzt genutzt</span>' : '';
         const btn = (k, cls, icon, label) => `<button type="button" class="kbl-b ${cls}" data-s="${k}"><i class="${icon}"></i><span>${label}</span>${badge(k)}</button>`;
         root.innerHTML = `<div class="kbl"><img class="kbl-bg" src="/assets/img/bild.webp" alt="" decoding="async"><div class="kbl-shade"></div>
             <div class="kbl-bot"><div class="kbl-brand">Kristina <span>Beauty</span></div>
-            <div class="kbl-btns">${cfg && cfg.apple ? btn('apple', 'light', 'fab fa-apple', 'Mit Apple fortfahren') : ''}${cfg && cfg.google ? btn('google', 'light', 'fab fa-google', 'Mit Google fortfahren') : ''}${btn('email', 'dark', 'far fa-envelope', 'Mit E-Mail fortfahren')}</div>
+            <div class="kbl-btns">${cfg && cfg.google ? btn('google', 'light', 'fab fa-google', 'Mit Google fortfahren') : ''}${btn('email', 'dark', 'far fa-envelope', 'Mit E-Mail fortfahren')}</div>
             <div class="kbl-msg" id="kbl-note" role="alert"></div>
             <div class="kbl-legal"><a href="#" data-p="datenschutz">Datenschutz</a><span>·</span><a href="#" data-p="legal">Impressum</a></div></div></div>`;
-        root.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { if (b.dataset.s === 'email') { emailOpen = true; render(); } else socialLogin(b.dataset.s); });
+        root.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { if (b.dataset.s === 'email') { emailOpen = true; render(); } else socialLogin(); });
         root.querySelectorAll('[data-p]').forEach(a => a.onclick = (e) => { e.preventDefault(); if (typeof navigateTo === 'function') navigateTo(a.dataset.p); });
         loadCfg();
     }
