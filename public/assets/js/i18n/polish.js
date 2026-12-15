@@ -176,4 +176,16 @@ KBi18n.add("ru", {
 "Passwort anzeigen": "Показать пароль",
 "Passwort verbergen": "Скрыть пароль"
 });
+KBi18n.add("en", {
+"Google blockiert die Anmeldung in diesem eingebauten Browser (z. B. Instagram oder TikTok). Bitte öffne die Seite in Chrome oder Safari oder nutze die E-Mail.": "Google blocks sign-in in this built-in browser (e.g. Instagram or TikTok). Please open the page in Chrome or Safari, or use email.",
+"Das Google-Fenster wurde blockiert. Bitte erlaube Pop-ups für diese Seite und versuche es nochmal.": "The Google window was blocked. Please allow pop-ups for this site and try again.",
+"Google konnte nicht geladen werden. Bitte prüfe deine Verbindung oder deinen Werbeblocker und versuche es nochmal.": "Google could not be loaded. Please check your connection or ad blocker and try again.",
+"Die Anmeldung mit Google ist noch nicht eingerichtet. Bitte nutze die E-Mail.": "Google sign-in isn't set up yet. Please use email."
+});
+KBi18n.add("ru", {
+"Google blockiert die Anmeldung in diesem eingebauten Browser (z. B. Instagram oder TikTok). Bitte öffne die Seite in Chrome oder Safari oder nutze die E-Mail.": "Google блокирует вход во встроенном браузере (например, Instagram или TikTok). Откройте страницу в Chrome или Safari либо используйте e-mail.",
+"Das Google-Fenster wurde blockiert. Bitte erlaube Pop-ups für diese Seite und versuche es nochmal.": "Окно Google заблокировано. Разрешите всплывающие окна для этого сайта и попробуйте снова.",
+"Google konnte nicht geladen werden. Bitte prüfe deine Verbindung oder deinen Werbeblocker und versuche es nochmal.": "Не удалось загрузить Google. Проверьте соединение или блокировщик рекламы и попробуйте снова.",
+"Die Anmeldung mit Google ist noch nicht eingerichtet. Bitte nutze die E-Mail.": "Вход через Google ещё не настроен. Используйте e-mail."
+});
 })();

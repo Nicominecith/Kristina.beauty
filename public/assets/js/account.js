@@ -108,17 +108,24 @@
     }
     async function finishSocial(provider, credential) {
         const r = await call('social', { provider, credential });
-        if (!r.ok) return note('kbl-note', r.message || 'Die Anmeldung hat leider nicht geklappt.');
+        if (!r.ok) { console.warn('Google-Anmeldung (Server):', r); return note('kbl-note', r.message || 'Die Anmeldung hat leider nicht geklappt.'); }
         setTok(r.token); setLast(provider); profile = r.profile; emailOpen = false; tab = 'login'; render(); prefillBooking();
     }
     async function socialLogin() {
         note('kbl-note', '');
-        const fail = () => note('kbl-note', 'Die Anmeldung hat leider nicht geklappt. Bitte versuche es nochmal oder nutze die E-Mail.');
+        const fail = (m) => note('kbl-note', m || 'Die Anmeldung hat leider nicht geklappt. Bitte versuche es nochmal oder nutze die E-Mail.');
+        // Google sperrt Anmeldungen in eingebauten App-Browsern (Instagram, TikTok, Facebook …)
+        if (/Instagram|FBAN|FBAV|TikTok|musical_ly|Snapchat|Line\//i.test(navigator.userAgent)) return fail('Google blockiert die Anmeldung in diesem eingebauten Browser (z. B. Instagram oder TikTok). Bitte öffne die Seite in Chrome oder Safari oder nutze die E-Mail.');
         try {
             if (!(window.google && google.accounts && google.accounts.oauth2)) await loadScript(GSI);
-            google.accounts.oauth2.initTokenClient({ client_id: cfg.google, scope: 'openid email profile', error_callback: () => {},
-                callback: (resp) => resp && resp.access_token ? finishSocial('google', resp.access_token) : fail() }).requestAccessToken({ prompt: 'select_account' });
-        } catch (e) { fail(); }
+            google.accounts.oauth2.initTokenClient({ client_id: cfg.google, scope: 'openid email profile',
+                error_callback: (e) => { if (e && e.type === 'popup_failed_to_open') fail('Das Google-Fenster wurde blockiert. Bitte erlaube Pop-ups für diese Seite und versuche es nochmal.'); },
+                callback: (resp) => {
+                    if (resp && resp.access_token) return finishSocial('google', resp.access_token);
+                    console.warn('Google-Anmeldung:', resp);
+                    if (!resp || resp.error !== 'access_denied') fail();
+                } }).requestAccessToken({ prompt: 'select_account' });
+        } catch (e) { fail('Google konnte nicht geladen werden. Bitte prüfe deine Verbindung oder deinen Werbeblocker und versuche es nochmal.'); }
     }
     function renderChooser(root) {
         const last = getLast(), badge = (k) => last === k ? '<span class="kbl-badge">Zuletzt genutzt</span>' : '';

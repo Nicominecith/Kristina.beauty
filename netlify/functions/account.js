@@ -58,11 +58,13 @@ const adminView = (a) => ({ id: a.id, email: a.email, name: a.name, phone: a.pho
 // ───────────── Anmeldung mit Google (aktiv, sobald GOOGLE_CLIENT_ID in Netlify gesetzt ist) ─────────────
 async function verifyGoogle(accessToken) {
     const cid = process.env.GOOGLE_CLIENT_ID;
-    if (!cid || !accessToken || String(accessToken).length > 4096) return null;
+    if (!cid) throw new Error('GOOGLE_CLIENT_ID ist in Netlify nicht gesetzt (oder die Seite wurde seitdem nicht neu deployt)');
+    if (!accessToken || String(accessToken).length > 4096) throw new Error('Token fehlt oder ist zu lang');
     const r = await fetch('https://oauth2.googleapis.com/tokeninfo?access_token=' + encodeURIComponent(accessToken));
-    if (!r.ok) return null;
+    if (!r.ok) throw new Error('Google tokeninfo antwortet mit HTTP ' + r.status);
     const j = await r.json();
-    if (j.aud !== cid || !j.email || String(j.email_verified) !== 'true') return null;
+    if (j.aud !== cid) throw new Error('Client-ID passt nicht: Token gehört zu ' + j.aud + ', in Netlify steht ' + cid);
+    if (!j.email || String(j.email_verified) !== 'true') throw new Error('E-Mail fehlt oder ist bei Google nicht bestätigt');
     let name = '';
     try { const u = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', { headers: { Authorization: 'Bearer ' + accessToken } }); name = (await u.json()).name || ''; } catch { /* Name ist optional */ }
     return { email: j.email, name };
@@ -164,7 +166,8 @@ async function run(event, s) {
         if (!(await rateLimit('social_' + ip, 20, 600))) return bad('Zu viele Versuche. Bitte warte ein paar Minuten.', 429);
         const prov = body.provider === 'google' ? 'google' : '';
         let info = null;
-        try { info = prov === 'google' ? await verifyGoogle(body.credential) : null; } catch { info = null; }
+        try { info = prov === 'google' ? await verifyGoogle(body.credential) : null; } catch (e) { console.error('[Google-Anmeldung] ' + e.message); info = null; }
+        if (!process.env.GOOGLE_CLIENT_ID) return bad('Die Anmeldung mit Google ist noch nicht eingerichtet. Bitte nutze die E-Mail.', 503);
         if (!info || !EMAIL_RE.test(String(info.email))) return bad('Die Anmeldung hat leider nicht geklappt. Bitte versuche es nochmal oder nutze die E-Mail.', 401);
         const email = String(info.email).trim().toLowerCase().slice(0, 160), id = idOf(email);
         let a = await s.get('u/' + id, { type: 'json' }).catch(() => null);
